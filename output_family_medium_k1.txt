@@ -2,230 +2,230 @@
 anyburl
 
  father(X,Z) :- husband(X,Y), mother(Y,Z)
-p1 : 0.0053	p2 : 0.0190	metric : 3.5581	nb_p2_denominator : 1053
+dr : 0.0053	pr : 0.0190	  RVS : 3.5581	nb_pr_denominator : 1053
  father(X,Z) :- husband(X,Y), son(Z,Y)
-p1 : 0.0062	p2 : 0.0174	metric : 2.8136	nb_p2_denominator : 574
+dr : 0.0062	pr : 0.0174	  RVS : 2.8136	nb_pr_denominator : 574
  father(X,Z) :- husband(X,Y), daughter(Z,Y)
-p1 : 0.0000	p2 : 0.0370	metric : 14.0000	nb_p2_denominator : 378
+dr : 0.0000	pr : 0.0370	  RVS : 14.0000	nb_pr_denominator : 378
  mother(X,Z) :- wife(X,Y), father(Y,Z)
-p1 : 0.0000	p2 : 0.0111	metric : 11.0000	nb_p2_denominator : 992
+dr : 0.0000	pr : 0.0111	  RVS : 11.0000	nb_pr_denominator : 992
  mother(X,Z) :- wife(X,Y), son(Z,Y)
-p1 : 0.0031	p2 : 0.0108	metric : 3.4578	nb_p2_denominator : 557
+dr : 0.0031	pr : 0.0108	  RVS : 3.4578	nb_pr_denominator : 557
  mother(X,Z) :- wife(X,Y), daughter(Z,Y)
-p1 : 0.0000	p2 : 0.0167	metric : 7.0000	nb_p2_denominator : 419
+dr : 0.0000	pr : 0.0167	  RVS : 7.0000	nb_pr_denominator : 419
  brother(X,Z) :- brother(X,Y), brother(Y,Z)
-p1 : 0.0000	p2 : 0.0013	metric : 6.0000	nb_p2_denominator : 4631
+dr : 0.0000	pr : 0.0013	  RVS : 6.0000	nb_pr_denominator : 4631
  brother(X,Z) :- brother(X,Y), brother(Z,Y)
-p1 : 0.0000	p2 : 0.0004	metric : 2.0000	nb_p2_denominator : 4627
+dr : 0.0000	pr : 0.0004	  RVS : 2.0000	nb_pr_denominator : 4627
  brother(X,Z) :- brother(X,Y), sister(Y,Z)
-p1 : 0.0000	p2 : 0.0013	metric : 6.0000	nb_p2_denominator : 4483
+dr : 0.0000	pr : 0.0013	  RVS : 6.0000	nb_pr_denominator : 4483
  brother(X,Z) :- brother(X,Y), sister(Z,Y)
-p1 : 0.0000	p2 : 0.0027	metric : 12.0000	nb_p2_denominator : 4489
+dr : 0.0000	pr : 0.0027	  RVS : 12.0000	nb_pr_denominator : 4489
  brother(X,Z) :- son(X,Y), father(Y,Z)
-p1 : 0.0000	p2 : 0.0038	metric : 7.0000	nb_p2_denominator : 1860
+dr : 0.0000	pr : 0.0038	  RVS : 7.0000	nb_pr_denominator : 1860
  brother(X,Z) :- son(X,Y), mother(Y,Z)
-p1 : 0.0000	p2 : 0.0058	metric : 10.0000	nb_p2_denominator : 1726
+dr : 0.0000	pr : 0.0058	  RVS : 10.0000	nb_pr_denominator : 1726
  sister(X,Z) :- sister(X,Y), brother(Y,Z)
-p1 : 0.0000	p2 : 0.0023	metric : 10.0000	nb_p2_denominator : 4419
+dr : 0.0000	pr : 0.0023	  RVS : 10.0000	nb_pr_denominator : 4419
  sister(X,Z) :- sister(X,Y), brother(Z,Y)
-p1 : 0.0000	p2 : 0.0034	metric : 15.0000	nb_p2_denominator : 4424
+dr : 0.0000	pr : 0.0034	  RVS : 15.0000	nb_pr_denominator : 4424
  sister(X,Z) :- sister(X,Y), sister(Y,Z)
-p1 : 0.0000	p2 : 0.0012	metric : 5.0000	nb_p2_denominator : 4109
+dr : 0.0000	pr : 0.0012	  RVS : 5.0000	nb_pr_denominator : 4109
  sister(X,Z) :- sister(X,Y), sister(Z,Y)
-p1 : 0.0000	p2 : 0.0000	metric : 0.0000	nb_p2_denominator : 4104
+dr : 0.0000	pr : 0.0000	  RVS : 0.0000	nb_pr_denominator : 4104
  sister(X,Z) :- daughter(X,Y), father(Y,Z)
-p1 : 0.0000	p2 : 0.0032	metric : 5.0000	nb_p2_denominator : 1542
+dr : 0.0000	pr : 0.0032	  RVS : 5.0000	nb_pr_denominator : 1542
  sister(X,Z) :- daughter(X,Y), mother(Y,Z)
-p1 : 0.0000	p2 : 0.0054	metric : 8.0000	nb_p2_denominator : 1495
+dr : 0.0000	pr : 0.0054	  RVS : 8.0000	nb_pr_denominator : 1495
  uncle(X,Z) :- brother(X,Y), father(Y,Z)
-p1 : 0.0000	p2 : 0.0000	metric : 0.0000	nb_p2_denominator : 1240
+dr : 0.0000	pr : 0.0000	  RVS : 0.0000	nb_pr_denominator : 1240
  uncle(X,Z) :- brother(X,Y), mother(Y,Z)
-p1 : 0.0025	p2 : 0.0026	metric : 1.0532	nb_p2_denominator : 771
+dr : 0.0025	pr : 0.0026	  RVS : 1.0532	nb_pr_denominator : 771
  aunt(X,Z) :- sister(X,Y), father(Y,Z)
-p1 : 0.0000	p2 : 0.0000	metric : 0.0000	nb_p2_denominator : 1125
+dr : 0.0000	pr : 0.0000	  RVS : 0.0000	nb_pr_denominator : 1125
  aunt(X,Z) :- sister(X,Y), mother(Y,Z)
-p1 : 0.0000	p2 : 0.0081	metric : 4.0000	nb_p2_denominator : 496
+dr : 0.0000	pr : 0.0081	  RVS : 4.0000	nb_pr_denominator : 496
  nephew(X,Z) :- son(X,Y), brother(Y,Z)
-p1 : 0.0000	p2 : 0.0000	metric : 0.0000	nb_p2_denominator : 1384
+dr : 0.0000	pr : 0.0000	  RVS : 0.0000	nb_pr_denominator : 1384
  nephew(X,Z) :- son(X,Y), sister(Y,Z)
-p1 : 0.0000	p2 : 0.0000	metric : 0.0000	nb_p2_denominator : 697
+dr : 0.0000	pr : 0.0000	  RVS : 0.0000	nb_pr_denominator : 697
  niece(X,Z) :- daughter(X,Y), brother(Y,Z)
-p1 : 0.0000	p2 : 0.0000	metric : 0.0000	nb_p2_denominator : 972
+dr : 0.0000	pr : 0.0000	  RVS : 0.0000	nb_pr_denominator : 972
  niece(X,Z) :- daughter(X,Y), sister(Y,Z)
-p1 : 0.0028	p2 : 0.0077	metric : 2.7000	nb_p2_denominator : 520
+dr : 0.0028	pr : 0.0077	  RVS : 2.7000	nb_pr_denominator : 520
  son(X,Z) :- brother(X,Y), son(Y,Z)
-p1 : 0.0000	p2 : 0.0027	metric : 5.0000	nb_p2_denominator : 1868
+dr : 0.0000	pr : 0.0027	  RVS : 5.0000	nb_pr_denominator : 1868
  son(X,Z) :- brother(X,Y), daughter(Y,Z)
-p1 : 0.0000	p2 : 0.0038	metric : 6.0000	nb_p2_denominator : 1575
+dr : 0.0000	pr : 0.0038	  RVS : 6.0000	nb_pr_denominator : 1575
  son(X,Z) :- son(X,Y), husband(Y,Z)
-p1 : 0.0000	p2 : 0.0332	metric : 20.0000	nb_p2_denominator : 602
+dr : 0.0000	pr : 0.0332	  RVS : 20.0000	nb_pr_denominator : 602
  son(X,Z) :- son(X,Y), wife(Y,Z)
-p1 : 0.0067	p2 : 0.0079	metric : 1.1753	nb_p2_denominator : 636
+dr : 0.0067	pr : 0.0079	  RVS : 1.1753	nb_pr_denominator : 636
  daughter(X,Z) :- sister(X,Y), son(Y,Z)
-p1 : 0.0000	p2 : 0.0019	metric : 3.0000	nb_p2_denominator : 1621
+dr : 0.0000	pr : 0.0019	  RVS : 3.0000	nb_pr_denominator : 1621
  daughter(X,Z) :- sister(X,Y), daughter(Y,Z)
-p1 : 0.0000	p2 : 0.0015	metric : 2.0000	nb_p2_denominator : 1355
+dr : 0.0000	pr : 0.0015	  RVS : 2.0000	nb_pr_denominator : 1355
  daughter(X,Z) :- daughter(X,Y), husband(Y,Z)
-p1 : 0.0000	p2 : 0.0419	metric : 16.0000	nb_p2_denominator : 382
+dr : 0.0000	pr : 0.0419	  RVS : 16.0000	nb_pr_denominator : 382
  daughter(X,Z) :- daughter(X,Y), wife(Y,Z)
-p1 : 0.0000	p2 : 0.0120	metric : 5.0000	nb_p2_denominator : 415
+dr : 0.0000	pr : 0.0120	  RVS : 5.0000	nb_pr_denominator : 415
  husband(X,Y) :- wife(Y,X)
-p1 : 0.0036	p2 : 0.0110	metric : 3.0509	nb_p2_denominator : 639
+dr : 0.0036	pr : 0.0110	  RVS : 3.0509	nb_pr_denominator : 639
  wife(X,Y) :- husband(Y,X)
-p1 : 0.0054	p2 : 0.0063	metric : 1.1698	nb_p2_denominator : 636
+dr : 0.0054	pr : 0.0063	  RVS : 1.1698	nb_pr_denominator : 636
  father(X,Y) :- son(Y,X)
-p1 : 0.4667	p2 : 0.4570	metric : 0.9793	nb_p2_denominator : 1151
+dr : 0.4667	pr : 0.4570	  RVS : 0.9793	nb_pr_denominator : 1151
 
 compgcn
 
  father(X,Z) :- husband(X,Y), mother(Y,Z)
-p1 : 0.0053	p2 : 0.0323	metric : 6.0552	nb_p2_denominator : 495
+dr : 0.0053	pr : 0.0323	  RVS : 6.0552	nb_pr_denominator : 495
  father(X,Z) :- husband(X,Y), son(Z,Y)
-p1 : 0.0062	p2 : 0.0353	metric : 5.7067	nb_p2_denominator : 283
+dr : 0.0062	pr : 0.0353	  RVS : 5.7067	nb_pr_denominator : 283
  father(X,Z) :- husband(X,Y), daughter(Z,Y)
-p1 : 0.0000	p2 : 0.0392	metric : 8.0000	nb_p2_denominator : 204
+dr : 0.0000	pr : 0.0392	  RVS : 8.0000	nb_pr_denominator : 204
  mother(X,Z) :- wife(X,Y), father(Y,Z)
-p1 : 0.0000	p2 : 0.0467	metric : 21.0000	nb_p2_denominator : 450
+dr : 0.0000	pr : 0.0467	  RVS : 21.0000	nb_pr_denominator : 450
  mother(X,Z) :- wife(X,Y), son(Z,Y)
-p1 : 0.0031	p2 : 0.0674	metric : 21.6404	nb_p2_denominator : 267
+dr : 0.0031	pr : 0.0674	  RVS : 21.6404	nb_pr_denominator : 267
  mother(X,Z) :- wife(X,Y), daughter(Z,Y)
-p1 : 0.0000	p2 : 0.0604	metric : 11.0000	nb_p2_denominator : 182
+dr : 0.0000	pr : 0.0604	  RVS : 11.0000	nb_pr_denominator : 182
  brother(X,Z) :- brother(X,Y), brother(Y,Z)
-p1 : 0.0000	p2 : 0.1688	metric : 928.0000	nb_p2_denominator : 5497
+dr : 0.0000	pr : 0.1688	  RVS : 928.0000	nb_pr_denominator : 5497
  brother(X,Z) :- brother(X,Y), brother(Z,Y)
-p1 : 0.0000	p2 : 0.3146	metric : 2097.0000	nb_p2_denominator : 6666
+dr : 0.0000	pr : 0.3146	  RVS : 2097.0000	nb_pr_denominator : 6666
  brother(X,Z) :- brother(X,Y), sister(Y,Z)
-p1 : 0.0000	p2 : 0.2506	metric : 1160.0000	nb_p2_denominator : 4628
+dr : 0.0000	pr : 0.2506	  RVS : 1160.0000	nb_pr_denominator : 4628
  brother(X,Z) :- brother(X,Y), sister(Z,Y)
-p1 : 0.0000	p2 : 0.0006	metric : 2.0000	nb_p2_denominator : 3470
+dr : 0.0000	pr : 0.0006	  RVS : 2.0000	nb_pr_denominator : 3470
  brother(X,Z) :- son(X,Y), father(Y,Z)
-p1 : 0.0000	p2 : 0.3839	metric : 678.0000	nb_p2_denominator : 1766
+dr : 0.0000	pr : 0.3839	  RVS : 678.0000	nb_pr_denominator : 1766
  brother(X,Z) :- son(X,Y), mother(Y,Z)
-p1 : 0.0000	p2 : 0.2975	metric : 514.0000	nb_p2_denominator : 1728
+dr : 0.0000	pr : 0.2975	  RVS : 514.0000	nb_pr_denominator : 1728
  sister(X,Z) :- sister(X,Y), brother(Y,Z)
-p1 : 0.0000	p2 : 0.2663	metric : 1340.0000	nb_p2_denominator : 5032
+dr : 0.0000	pr : 0.2663	  RVS : 1340.0000	nb_pr_denominator : 5032
  sister(X,Z) :- sister(X,Y), brother(Z,Y)
-p1 : 0.0000	p2 : 0.0035	metric : 13.0000	nb_p2_denominator : 3705
+dr : 0.0000	pr : 0.0035	  RVS : 13.0000	nb_pr_denominator : 3705
  sister(X,Z) :- sister(X,Y), sister(Y,Z)
-p1 : 0.0000	p2 : 0.1812	metric : 890.0000	nb_p2_denominator : 4912
+dr : 0.0000	pr : 0.1812	  RVS : 890.0000	nb_pr_denominator : 4912
  sister(X,Z) :- sister(X,Y), sister(Z,Y)
-p1 : 0.0000	p2 : 0.3532	metric : 2196.0000	nb_p2_denominator : 6218
+dr : 0.0000	pr : 0.3532	  RVS : 2196.0000	nb_pr_denominator : 6218
  sister(X,Z) :- daughter(X,Y), father(Y,Z)
-p1 : 0.0000	p2 : 0.2983	metric : 432.0000	nb_p2_denominator : 1448
+dr : 0.0000	pr : 0.2983	  RVS : 432.0000	nb_pr_denominator : 1448
  sister(X,Z) :- daughter(X,Y), mother(Y,Z)
-p1 : 0.0000	p2 : 0.3345	metric : 487.0000	nb_p2_denominator : 1456
+dr : 0.0000	pr : 0.3345	  RVS : 487.0000	nb_pr_denominator : 1456
  uncle(X,Z) :- brother(X,Y), father(Y,Z)
-p1 : 0.0000	p2 : 0.0048	metric : 5.0000	nb_p2_denominator : 1032
+dr : 0.0000	pr : 0.0048	  RVS : 5.0000	nb_pr_denominator : 1032
  uncle(X,Z) :- brother(X,Y), mother(Y,Z)
-p1 : 0.0025	p2 : 0.0024	metric : 0.9690	nb_p2_denominator : 419
+dr : 0.0025	pr : 0.0024	  RVS : 0.9690	nb_pr_denominator : 419
  aunt(X,Z) :- sister(X,Y), father(Y,Z)
-p1 : 0.0000	p2 : 0.0091	metric : 6.0000	nb_p2_denominator : 662
+dr : 0.0000	pr : 0.0091	  RVS : 6.0000	nb_pr_denominator : 662
  aunt(X,Z) :- sister(X,Y), mother(Y,Z)
-p1 : 0.0000	p2 : 0.0177	metric : 8.0000	nb_p2_denominator : 451
+dr : 0.0000	pr : 0.0177	  RVS : 8.0000	nb_pr_denominator : 451
  nephew(X,Z) :- son(X,Y), brother(Y,Z)
-p1 : 0.0000	p2 : 0.3013	metric : 386.0000	nb_p2_denominator : 1281
+dr : 0.0000	pr : 0.3013	  RVS : 386.0000	nb_pr_denominator : 1281
  nephew(X,Z) :- son(X,Y), sister(Y,Z)
-p1 : 0.0000	p2 : 0.0000	metric : 0.0000	nb_p2_denominator : 544
+dr : 0.0000	pr : 0.0000	  RVS : 0.0000	nb_pr_denominator : 544
  niece(X,Z) :- daughter(X,Y), brother(Y,Z)
-p1 : 0.0000	p2 : 0.0000	metric : 0.0000	nb_p2_denominator : 683
+dr : 0.0000	pr : 0.0000	  RVS : 0.0000	nb_pr_denominator : 683
  niece(X,Z) :- daughter(X,Y), sister(Y,Z)
-p1 : 0.0028	p2 : 0.4257	metric : 149.4356	nb_p2_denominator : 808
+dr : 0.0028	pr : 0.4257	  RVS : 149.4356	nb_pr_denominator : 808
  son(X,Z) :- brother(X,Y), son(Y,Z)
-p1 : 0.0000	p2 : 0.1079	metric : 170.0000	nb_p2_denominator : 1576
+dr : 0.0000	pr : 0.1079	  RVS : 170.0000	nb_pr_denominator : 1576
  son(X,Z) :- brother(X,Y), daughter(Y,Z)
-p1 : 0.0000	p2 : 0.1863	metric : 196.0000	nb_p2_denominator : 1052
+dr : 0.0000	pr : 0.1863	  RVS : 196.0000	nb_pr_denominator : 1052
  son(X,Z) :- son(X,Y), husband(Y,Z)
-p1 : 0.0000	p2 : 0.0463	metric : 5.0000	nb_p2_denominator : 108
+dr : 0.0000	pr : 0.0463	  RVS : 5.0000	nb_pr_denominator : 108
  son(X,Z) :- son(X,Y), wife(Y,Z)
-p1 : 0.0067	p2 : 0.0439	metric : 6.5570	nb_p2_denominator : 114
+dr : 0.0067	pr : 0.0439	  RVS : 6.5570	nb_pr_denominator : 114
  daughter(X,Z) :- sister(X,Y), son(Y,Z)
-p1 : 0.0000	p2 : 0.1843	metric : 213.0000	nb_p2_denominator : 1156
+dr : 0.0000	pr : 0.1843	  RVS : 213.0000	nb_pr_denominator : 1156
  daughter(X,Z) :- sister(X,Y), daughter(Y,Z)
-p1 : 0.0000	p2 : 0.1058	metric : 130.0000	nb_p2_denominator : 1229
+dr : 0.0000	pr : 0.1058	  RVS : 130.0000	nb_pr_denominator : 1229
  daughter(X,Z) :- daughter(X,Y), husband(Y,Z)
-p1 : 0.0000	p2 : 0.0294	metric : 2.0000	nb_p2_denominator : 68
+dr : 0.0000	pr : 0.0294	  RVS : 2.0000	nb_pr_denominator : 68
  daughter(X,Z) :- daughter(X,Y), wife(Y,Z)
-p1 : 0.0000	p2 : 0.1143	metric : 8.0000	nb_p2_denominator : 70
+dr : 0.0000	pr : 0.1143	  RVS : 8.0000	nb_pr_denominator : 70
  husband(X,Y) :- wife(Y,X)
-p1 : 0.0036	p2 : 0.1150	metric : 32.0201	nb_p2_denominator : 374
+dr : 0.0036	pr : 0.1150	  RVS : 32.0201	nb_pr_denominator : 374
  wife(X,Y) :- husband(Y,X)
-p1 : 0.0054	p2 : 0.0882	metric : 16.3967	nb_p2_denominator : 363
+dr : 0.0054	pr : 0.0882	  RVS : 16.3967	nb_pr_denominator : 363
  father(X,Y) :- son(Y,X)
-p1 : 0.4667	p2 : 0.5931	metric : 1.2710	nb_p2_denominator : 875
+dr : 0.4667	pr : 0.5931	  RVS : 1.2710	nb_pr_denominator : 875
 
 uniker
 
  father(X,Z) :- husband(X,Y), mother(Y,Z)
-p1 : 0.0053	p2 : 0.3092	metric : 57.9143	nb_p2_denominator : 1213
+dr : 0.0053	pr : 0.3092	  RVS : 57.9143	nb_pr_denominator : 1213
  father(X,Z) :- husband(X,Y), son(Z,Y)
-p1 : 0.0062	p2 : 0.3163	metric : 51.0815	nb_p2_denominator : 626
+dr : 0.0062	pr : 0.3163	  RVS : 51.0815	nb_pr_denominator : 626
  father(X,Z) :- husband(X,Y), daughter(Z,Y)
-p1 : 0.0000	p2 : 0.3701	metric : 171.0000	nb_p2_denominator : 462
+dr : 0.0000	pr : 0.3701	  RVS : 171.0000	nb_pr_denominator : 462
  mother(X,Z) :- wife(X,Y), father(Y,Z)
-p1 : 0.0000	p2 : 0.2521	metric : 271.0000	nb_p2_denominator : 1075
+dr : 0.0000	pr : 0.2521	  RVS : 271.0000	nb_pr_denominator : 1075
  mother(X,Z) :- wife(X,Y), son(Z,Y)
-p1 : 0.0031	p2 : 0.2926	metric : 93.9124	nb_p2_denominator : 605
+dr : 0.0031	pr : 0.2926	  RVS : 93.9124	nb_pr_denominator : 605
  mother(X,Z) :- wife(X,Y), daughter(Z,Y)
-p1 : 0.0000	p2 : 0.2505	metric : 119.0000	nb_p2_denominator : 475
+dr : 0.0000	pr : 0.2505	  RVS : 119.0000	nb_pr_denominator : 475
  brother(X,Z) :- brother(X,Y), brother(Y,Z)
-p1 : 0.0000	p2 : 0.0071	metric : 28.0000	nb_p2_denominator : 3933
+dr : 0.0000	pr : 0.0071	  RVS : 28.0000	nb_pr_denominator : 3933
  brother(X,Z) :- brother(X,Y), brother(Z,Y)
-p1 : 0.0000	p2 : 0.0003	metric : 1.0000	nb_p2_denominator : 3906
+dr : 0.0000	pr : 0.0003	  RVS : 1.0000	nb_pr_denominator : 3906
  brother(X,Z) :- brother(X,Y), sister(Y,Z)
-p1 : 0.0000	p2 : 0.0095	metric : 29.0000	nb_p2_denominator : 3059
+dr : 0.0000	pr : 0.0095	  RVS : 29.0000	nb_pr_denominator : 3059
  brother(X,Z) :- brother(X,Y), sister(Z,Y)
-p1 : 0.0000	p2 : 0.0175	metric : 54.0000	nb_p2_denominator : 3084
+dr : 0.0000	pr : 0.0175	  RVS : 54.0000	nb_pr_denominator : 3084
  brother(X,Z) :- son(X,Y), father(Y,Z)
-p1 : 0.0000	p2 : 0.0155	metric : 25.0000	nb_p2_denominator : 1611
+dr : 0.0000	pr : 0.0155	  RVS : 25.0000	nb_pr_denominator : 1611
  brother(X,Z) :- son(X,Y), mother(Y,Z)
-p1 : 0.0000	p2 : 0.0605	metric : 95.0000	nb_p2_denominator : 1569
+dr : 0.0000	pr : 0.0605	  RVS : 95.0000	nb_pr_denominator : 1569
  sister(X,Z) :- sister(X,Y), brother(Y,Z)
-p1 : 0.0000	p2 : 0.0130	metric : 40.0000	nb_p2_denominator : 3072
+dr : 0.0000	pr : 0.0130	  RVS : 40.0000	nb_pr_denominator : 3072
  sister(X,Z) :- sister(X,Y), brother(Z,Y)
-p1 : 0.0000	p2 : 0.0200	metric : 62.0000	nb_p2_denominator : 3094
+dr : 0.0000	pr : 0.0200	  RVS : 62.0000	nb_pr_denominator : 3094
  sister(X,Z) :- sister(X,Y), sister(Y,Z)
-p1 : 0.0000	p2 : 0.0065	metric : 23.0000	nb_p2_denominator : 3562
+dr : 0.0000	pr : 0.0065	  RVS : 23.0000	nb_pr_denominator : 3562
  sister(X,Z) :- sister(X,Y), sister(Z,Y)
-p1 : 0.0000	p2 : 0.0000	metric : 0.0000	nb_p2_denominator : 3539
+dr : 0.0000	pr : 0.0000	  RVS : 0.0000	nb_pr_denominator : 3539
  sister(X,Z) :- daughter(X,Y), father(Y,Z)
-p1 : 0.0000	p2 : 0.0353	metric : 49.0000	nb_p2_denominator : 1387
+dr : 0.0000	pr : 0.0353	  RVS : 49.0000	nb_pr_denominator : 1387
  sister(X,Z) :- daughter(X,Y), mother(Y,Z)
-p1 : 0.0000	p2 : 0.0240	metric : 33.0000	nb_p2_denominator : 1377
+dr : 0.0000	pr : 0.0240	  RVS : 33.0000	nb_pr_denominator : 1377
  uncle(X,Z) :- brother(X,Y), father(Y,Z)
-p1 : 0.0000	p2 : 0.0426	metric : 49.0000	nb_p2_denominator : 1149
+dr : 0.0000	pr : 0.0426	  RVS : 49.0000	nb_pr_denominator : 1149
  uncle(X,Z) :- brother(X,Y), mother(Y,Z)
-p1 : 0.0025	p2 : 0.0426	metric : 17.2766	nb_p2_denominator : 564
+dr : 0.0025	pr : 0.0426	  RVS : 17.2766	nb_pr_denominator : 564
  aunt(X,Z) :- sister(X,Y), father(Y,Z)
-p1 : 0.0000	p2 : 0.0331	metric : 30.0000	nb_p2_denominator : 906
+dr : 0.0000	pr : 0.0331	  RVS : 30.0000	nb_pr_denominator : 906
  aunt(X,Z) :- sister(X,Y), mother(Y,Z)
-p1 : 0.0000	p2 : 0.0578	metric : 30.0000	nb_p2_denominator : 519
+dr : 0.0000	pr : 0.0578	  RVS : 30.0000	nb_pr_denominator : 519
  nephew(X,Z) :- son(X,Y), brother(Y,Z)
-p1 : 0.0000	p2 : 0.0508	metric : 58.0000	nb_p2_denominator : 1142
+dr : 0.0000	pr : 0.0508	  RVS : 58.0000	nb_pr_denominator : 1142
  nephew(X,Z) :- son(X,Y), sister(Y,Z)
-p1 : 0.0000	p2 : 0.0796	metric : 50.0000	nb_p2_denominator : 628
+dr : 0.0000	pr : 0.0796	  RVS : 50.0000	nb_pr_denominator : 628
  niece(X,Z) :- daughter(X,Y), brother(Y,Z)
-p1 : 0.0000	p2 : 0.0660	metric : 58.0000	nb_p2_denominator : 879
+dr : 0.0000	pr : 0.0660	  RVS : 58.0000	nb_pr_denominator : 879
  niece(X,Z) :- daughter(X,Y), sister(Y,Z)
-p1 : 0.0028	p2 : 0.0807	metric : 28.3318	nb_p2_denominator : 446
+dr : 0.0028	pr : 0.0807	  RVS : 28.3318	nb_pr_denominator : 446
  son(X,Z) :- brother(X,Y), son(Y,Z)
-p1 : 0.0000	p2 : 0.2127	metric : 468.0000	nb_p2_denominator : 2200
+dr : 0.0000	pr : 0.2127	  RVS : 468.0000	nb_pr_denominator : 2200
  son(X,Z) :- brother(X,Y), daughter(Y,Z)
-p1 : 0.0000	p2 : 0.2546	metric : 412.0000	nb_p2_denominator : 1618
+dr : 0.0000	pr : 0.2546	  RVS : 412.0000	nb_pr_denominator : 1618
  son(X,Z) :- son(X,Y), husband(Y,Z)
-p1 : 0.0000	p2 : 0.2419	metric : 134.0000	nb_p2_denominator : 554
+dr : 0.0000	pr : 0.2419	  RVS : 134.0000	nb_pr_denominator : 554
  son(X,Z) :- son(X,Y), wife(Y,Z)
-p1 : 0.0067	p2 : 0.3151	metric : 47.1086	nb_p2_denominator : 695
+dr : 0.0067	pr : 0.3151	  RVS : 47.1086	nb_pr_denominator : 695
  daughter(X,Z) :- sister(X,Y), son(Y,Z)
-p1 : 0.0000	p2 : 0.2743	metric : 480.0000	nb_p2_denominator : 1750
+dr : 0.0000	pr : 0.2743	  RVS : 480.0000	nb_pr_denominator : 1750
  daughter(X,Z) :- sister(X,Y), daughter(Y,Z)
-p1 : 0.0000	p2 : 0.1932	metric : 326.0000	nb_p2_denominator : 1687
+dr : 0.0000	pr : 0.1932	  RVS : 326.0000	nb_pr_denominator : 1687
  daughter(X,Z) :- daughter(X,Y), husband(Y,Z)
-p1 : 0.0000	p2 : 0.2704	metric : 106.0000	nb_p2_denominator : 392
+dr : 0.0000	pr : 0.2704	  RVS : 106.0000	nb_pr_denominator : 392
  daughter(X,Z) :- daughter(X,Y), wife(Y,Z)
-p1 : 0.0000	p2 : 0.3606	metric : 181.0000	nb_p2_denominator : 502
+dr : 0.0000	pr : 0.3606	  RVS : 181.0000	nb_pr_denominator : 502
  husband(X,Y) :- wife(Y,X)
-p1 : 0.0036	p2 : 0.0560	metric : 15.5960	nb_p2_denominator : 625
+dr : 0.0036	pr : 0.0560	  RVS : 15.5960	nb_pr_denominator : 625
  wife(X,Y) :- husband(Y,X)
-p1 : 0.0054	p2 : 0.0635	metric : 11.8095	nb_p2_denominator : 630
+dr : 0.0054	pr : 0.0635	  RVS : 11.8095	nb_pr_denominator : 630
  father(X,Y) :- son(Y,X)
-p1 : 0.4667	p2 : 0.6760	metric : 1.4485	nb_p2_denominator : 1472
+dr : 0.4667	pr : 0.6760	  RVS : 1.4485	nb_pr_denominator : 1472

@@ -48,9 +48,9 @@ with open(output_file_path, "w") as f:
             metric,soft,p1_p2,nb_p2_denominator = compute_metric(conn, model_name, k, both_rule[0],table_names,set_table_names) #rule to compute metric
             if metric == None:
                 if p1_p2[0] == None:
-                    f.write(f"metric not define\tnb_p1_denominator : {nb_p2_denominator}\n")
+                    f.write(f"RVS not define\tnb_dr_denominator : {nb_p2_denominator}\n")
                 else:
-                    f.write(f"p1 : {p1_p2[0]:.4f}\tmetric not defined\tnb_p1_denominator : {nb_p2_denominator}\n")
+                    f.write(f"dr : {p1_p2[0]:.4f}\RVS not defined\tnb_dr_denominator : {nb_p2_denominator}\n")
                 continue
             p1 = p1_p2[0]
             p2 = p1_p2[1]
@@ -60,9 +60,9 @@ with open(output_file_path, "w") as f:
             else: #hard
                 tot_metric_hard += metric
                 hard_count += 1
-            f.write(f"p1 : {p1:.4f}\tp2 : {p2:.4f}\tmetric : {metric:.4f}\tnb_p2_denominator : {nb_p2_denominator}\n")
-        print("soft metric : ", tot_metric_soft/soft_count if soft_count > 0 else 0)
-        print("hard metric : ", tot_metric_hard/hard_count if hard_count > 0 else 0)
+            f.write(f"dr : {p1:.4f}\tpr : {p2:.4f}\RVS : {metric:.4f}\tnb_pr_denominator : {nb_p2_denominator}\n")
+        print("soft RVS : ", tot_metric_soft/soft_count if soft_count > 0 else 0)
+        print("hard RVS : ", tot_metric_hard/hard_count if hard_count > 0 else 0)
 
 conn.close()
 
