@@ -1,0 +1,509 @@
+/american_football/football_team/current_roster./sports/sports_team_roster/position(X,Z) :- /american_football/football_team/current_roster./sports/sports_team_roster/position(X,Y), /american_football/football_team/current_roster./sports/sports_team_roster/position(Y,Z).
+/american_football/football_team/current_roster./sports/sports_team_roster/position(X,Z) :- /sports/sports_position/players./sports/sports_team_roster/position(Y,X), /sports/sports_position/players./sports/sports_team_roster/position(Z,Y).
+/award/award_category/category_of(X,Z) :- /award/award_category/winners./award/award_honor/ceremony(X,Y), /award/award_category/winners./award/award_honor/ceremony(Y,Z).
+/award/award_category/category_of(X,Z) :- /time/event/instance_of_recurring_event(X,Y), /time/event/instance_of_recurring_event(Y,Z).
+/award/award_category/disciplines_or_subjects(X,Z) :- /award/award_category/winners./award/award_honor/award_winner(X,Y), /award/award_category/winners./award/award_honor/award_winner(Y,Z).
+/award/award_category/disciplines_or_subjects(X,Z) :- /education/field_of_study/students_majoring./education/education/student(Y,X), /education/field_of_study/students_majoring./education/education/student(Z,Y).
+/award/award_category/nominees./award/award_nomination/nominated_for(X,Z) :- /award/award_nominee/award_nominations./award/award_nomination/award(Y,X), /award/award_nominee/award_nominations./award/award_nomination/award(Z,Y).
+/award/award_category/nominees./award/award_nomination/nominated_for(X,Y) :- /film/film/prequel(X,Y).
+/award/award_category/winners./award/award_honor/award_winner(X,Z) :- /award/award_category/winners./award/award_honor/award_winner(X,Y), /award/award_category/winners./award/award_honor/award_winner(Y,Z).
+/award/award_category/winners./award/award_honor/award_winner(X,Z) :- /award/award_winner/awards_won./award/award_honor/award_winner(Y,X), /film/director/film(Z,Y).
+/award/award_category/winners./award/award_honor/ceremony(X,Z) :- /award/award_category/category_of(X,Y), /award/award_category/category_of(Y,Z).
+/award/award_category/winners./award/award_honor/ceremony(X,Z) :- /award/award_ceremony/awards_presented./award/award_honor/honored_for(Y,X), /award/award_ceremony/awards_presented./award/award_honor/award_winner(Z,Y).
+/award/award_category/winners./award/award_honor/ceremony(X,Y) :- /award/award_ceremony/awards_presented./award/award_honor/award_winner(Y,X).
+/award/award_ceremony/awards_presented./award/award_honor/award_winner(X,Z) :- /award/award_ceremony/awards_presented./award/award_honor/honored_for(X,Y), /award/award_ceremony/awards_presented./award/award_honor/honored_for(Y,Z).
+/award/award_ceremony/awards_presented./award/award_honor/award_winner(X,Y) :- /award/award_winner/awards_won./award/award_honor/award_winner(Y,X).
+/award/award_ceremony/awards_presented./award/award_honor/honored_for(X,Z) :- /award/award_ceremony/awards_presented./award/award_honor/honored_for(X,Y), /award/award_ceremony/awards_presented./award/award_honor/honored_for(Y,Z).
+/award/award_ceremony/awards_presented./award/award_honor/honored_for(X,Z) :- /award/award_winning_work/awards_won./award/award_honor/award_winner(Y,X), /award/award_winning_work/awards_won./award/award_honor/award_winner(Z,Y).
+/award/award_nominated_work/award_nominations./award/award_nomination/nominated_for(X,Z) :- /film/film/music(X,Y), /award/award_nominated_work/award_nominations./award/award_nomination/nominated_for(Z,Y).
+/award/award_nominated_work/award_nominations./award/award_nomination/nominated_for(X,Y) :- /award/award_nominated_work/award_nominations./award/award_nomination/nominated_for(X,Y).
+/award/award_nominee/award_nominations./award/award_nomination/award(X,Y) :- /organization/organization/child./organization/organization_relationship/child(X,Y).
+/award/award_nominee/award_nominations./award/award_nomination/award(X,Z) :- /award/award_category/disciplines_or_subjects(Y,X), /award/award_category/disciplines_or_subjects(Z,Y).
+/award/award_nominee/award_nominations./award/award_nomination/award_nominee(X,Z) :- /award/award_nominee/award_nominations./award/award_nomination/nominated_for(X,Y), /award/award_nominee/award_nominations./award/award_nomination/award_nominee(Z,Y).
+/award/award_nominee/award_nominations./award/award_nomination/award_nominee(X,Z) :- /award/award_nominee/award_nominations./award/award_nomination/award_nominee(Y,X), /film/film/produced_by(Y,Z).
+/award/award_nominee/award_nominations./award/award_nomination/nominated_for(X,Y) :- /award/award_nominated_work/award_nominations./award/award_nomination/nominated_for(X,Y).
+/award/award_nominee/award_nominations./award/award_nomination/nominated_for(X,Z) :- /award/award_nominee/award_nominations./award/award_nomination/nominated_for(X,Y), /tv/tv_program/program_creator(Z,Y).
+/award/award_winner/awards_won./award/award_honor/award_winner(X,Z) :- /award/award_winning_work/awards_won./award/award_honor/award_winner(Y,X), /award/award_winner/awards_won./award/award_honor/award_winner(Z,Y).
+/award/award_winner/awards_won./award/award_honor/award_winner(X,Z) :- /award/award_winner/awards_won./award/award_honor/award_winner(X,Y), /award/award_category/winners./award/award_honor/award_winner(Y,Z).
+/award/award_winner/awards_won./award/award_honor/award_winner(X,Z) :- /award/award_winner/awards_won./award/award_honor/award_winner(Y,X), /award/award_category/winners./award/award_honor/award_winner(Y,Z).
+/award/award_winning_work/awards_won./award/award_honor/award(X,Y) :- /award/award_winning_work/awards_won./award/award_honor/award_winner(X,Y).
+/award/award_winning_work/awards_won./award/award_honor/award(X,Z) :- /tv/tv_network/programs./tv/tv_network_duration/program(Y,X), /award/award_category/winners./award/award_honor/award_winner(Z,Y).
+/award/award_winning_work/awards_won./award/award_honor/award_winner(X,Z) :- /tv/tv_program/program_creator(X,Y), /award/award_winning_work/awards_won./award/award_honor/award_winner(Y,Z).
+/award/award_winning_work/awards_won./award/award_honor/award_winner(X,Z) :- /award/award_winning_work/awards_won./award/award_honor/award_winner(X,Y), /award/award_winning_work/awards_won./award/award_honor/award_winner(Y,Z).
+/award/award_winning_work/awards_won./award/award_honor/award_winner(X,Z) :- /base/x2010fifaworldcupsouthafrica/world_cup_squad/current_world_cup_squad./base/x2010fifaworldcupsouthafrica/current_world_cup_squad/current_club(Y,X), /award/award_winning_work/awards_won./award/award_honor/award_winner(Y,Z).
+/award/award_winning_work/awards_won./award/award_honor/honored_for(X,Z) :- /award/award_winning_work/awards_won./award/award_honor/honored_for(Y,X), /award/award_winning_work/awards_won./award/award_honor/honored_for(Z,Y).
+/award/award_winning_work/awards_won./award/award_honor/honored_for(X,Z) :- /award/award_winning_work/awards_won./award/award_honor/honored_for(Y,X), /award/award_winning_work/awards_won./award/award_honor/honored_for(Y,Z).
+/award/award_winning_work/awards_won./award/award_honor/honored_for(X,Z) :- /award/award_winning_work/awards_won./award/award_honor/award_winner(Y,X), /award/award_winning_work/awards_won./award/award_honor/honored_for(Z,Y).
+/award/hall_of_fame/inductees./award/hall_of_fame_induction/inductee(X,Z) :- /award/hall_of_fame/inductees./award/hall_of_fame_induction/inductee(X,Y), /award/hall_of_fame/inductees./award/hall_of_fame_induction/inductee(Y,Z).
+/award/hall_of_fame/inductees./award/hall_of_fame_induction/inductee(X,Y) :- /celebrities/celebrity/sexual_relationships./celebrities/romantic_relationship/celebrity(X,Y).
+/award/ranked_item/appears_in_ranked_lists./award/ranking/list(X,Y) :- /base/popstra/celebrity/friendship./base/popstra/friendship/participant(X,Y).
+/award/ranked_item/appears_in_ranked_lists./award/ranking/list(X,Z) :- /award/ranked_item/appears_in_ranked_lists./award/ranking/list(X,Y), /award/ranked_item/appears_in_ranked_lists./award/ranking/list(Y,Z).
+/base/aareas/schema/administrative_area/administrative_area_type(X,Z) :- /location/location/adjoin_s./location/adjoining_relationship/adjoins(X,Y), /location/location/adjoin_s./location/adjoining_relationship/adjoins(Y,Z).
+/base/aareas/schema/administrative_area/administrative_area_type(X,Z) :- /base/aareas/schema/administrative_area/administrative_area_type(X,Y), /base/aareas/schema/administrative_area/administrative_area_type(Y,Z).
+/base/aareas/schema/administrative_area/administrative_parent(X,Y) :- /location/location/contains(Y,X).
+/base/aareas/schema/administrative_area/administrative_parent(X,Z) :- /base/aareas/schema/administrative_area/administrative_parent(X,Y), /base/aareas/schema/administrative_area/administrative_parent(Y,Z).
+/base/aareas/schema/administrative_area/capital(X,Z) :- /location/capital_of_administrative_division/capital_of./location/administrative_division_capital_relationship/administrative_division(Y,X), /base/biblioness/bibs_location/state(Z,Y).
+/base/aareas/schema/administrative_area/capital(X,Z) :- /base/aareas/schema/administrative_area/capital(X,Y), /base/aareas/schema/administrative_area/capital(Y,Z).
+/base/americancomedy/celebrity_impressionist/celebrities_impersonated(X,Z) :- /base/americancomedy/celebrity_impressionist/celebrities_impersonated(X,Y), /base/americancomedy/celebrity_impressionist/celebrities_impersonated(Y,Z).
+/base/americancomedy/celebrity_impressionist/celebrities_impersonated(X,Y) :- /music/genre/artists(X,Y).
+/base/biblioness/bibs_location/country(X,Z) :- /people/person/place_of_birth(Y,X), /base/biblioness/bibs_location/state(Y,Z).
+/base/biblioness/bibs_location/country(X,Z) :- /people/person/place_of_birth(Y,X), /time/event/locations(Z,Y).
+/base/biblioness/bibs_location/country(X,Z) :- /location/location/adjoin_s./location/adjoining_relationship/adjoins(X,Y), /people/person/nationality(Y,Z).
+/base/biblioness/bibs_location/state(X,Z) :- /base/biblioness/bibs_location/country(X,Y), /base/biblioness/bibs_location/country(Y,Z).
+/base/biblioness/bibs_location/state(X,Z) :- /people/deceased_person/place_of_death(Y,X), /base/biblioness/bibs_location/country(Y,Z).
+/base/biblioness/bibs_location/state(X,Z) :- /base/biblioness/bibs_location/country(X,Y), /location/location/contains(Z,Y).
+/base/biblioness/bibs_location/state(X,Z) :- /people/deceased_person/place_of_death(Y,X), /location/location/contains(Z,Y).
+/base/biblioness/bibs_location/state(X,Z) :- /base/biblioness/bibs_location/state(X,Y), /organization/organization/headquarters./location/mailing_address/state_province_region(Y,Z).
+/base/culturalevent/event/entity_involved(X,Z) :- /base/culturalevent/event/entity_involved(X,Y), /base/culturalevent/event/entity_involved(Y,Z).
+/base/culturalevent/event/entity_involved(X,Z) :- /base/culturalevent/event/entity_involved(X,Y), /base/culturalevent/event/entity_involved(Y,Z).
+/base/culturalevent/event/entity_involved(X,Z) :- /base/x2010fifaworldcupsouthafrica/world_cup_squad/current_world_cup_squad./base/x2010fifaworldcupsouthafrica/current_world_cup_squad/current_club(Y,X), /base/culturalevent/event/entity_involved(Y,Z).
+/base/culturalevent/event/entity_involved(X,Z) :- /influence/influence_node/influenced_by(Y,X), /base/culturalevent/event/entity_involved(Y,Z).
+/base/eating/practicer_of_diet/diet(X,Y) :- /film/film_set_designer/film_sets_designed(X,Y).
+/base/eating/practicer_of_diet/diet(X,Z) :- /base/eating/practicer_of_diet/diet(X,Y), /base/eating/practicer_of_diet/diet(Y,Z).
+/base/localfood/seasonal_month/produce_available./base/localfood/produce_availability/seasonal_months(X,Y) :- /base/localfood/seasonal_month/produce_available./base/localfood/produce_availability/seasonal_months(X,Y).
+/base/localfood/seasonal_month/produce_available./base/localfood/produce_availability/seasonal_months(X,Z) :- /base/localfood/seasonal_month/produce_available./base/localfood/produce_availability/seasonal_months(Y,X), /base/localfood/seasonal_month/produce_available./base/localfood/produce_availability/seasonal_months(Z,Y).
+/base/locations/continents/countries_within(X,Z) :- /base/locations/continents/countries_within(X,Y), /base/locations/continents/countries_within(Y,Z).
+/base/locations/continents/countries_within(X,Z) :- /location/location/contains(Y,X), /location/location/adjoin_s./location/adjoining_relationship/adjoins(Z,Y).
+/base/marchmadness/ncaa_basketball_tournament/seeds./base/marchmadness/ncaa_tournament_seed/team(X,Z) :- /time/event/locations(X,Y), /time/event/locations(Y,Z).
+/base/marchmadness/ncaa_basketball_tournament/seeds./base/marchmadness/ncaa_tournament_seed/team(X,Z) :- /sports/sports_team_location/teams(X,Y), /sports/sports_team_location/teams(Y,Z).
+/base/petbreeds/city_with_dogs/top_breeds./base/petbreeds/dog_city_relationship/dog_breed(X,Y) :- /film/film/prequel(Y,X).
+/base/petbreeds/city_with_dogs/top_breeds./base/petbreeds/dog_city_relationship/dog_breed(X,Y) :- /film/film/prequel(X,Y).
+/base/popstra/celebrity/breakup./base/popstra/breakup/participant(X,Z) :- /celebrities/celebrity/sexual_relationships./celebrities/romantic_relationship/celebrity(Y,X), /celebrities/celebrity/sexual_relationships./celebrities/romantic_relationship/celebrity(Z,Y).
+/base/popstra/celebrity/breakup./base/popstra/breakup/participant(X,Z) :- /people/person/spouse_s./people/marriage/spouse(X,Y), /government/legislative_session/members./government/government_position_held/district_represented(Y,Z).
+/base/popstra/celebrity/canoodled./base/popstra/canoodled/participant(X,Y) :- /celebrities/celebrity/celebrity_friends./celebrities/friendship/friend(X,Y).
+/base/popstra/celebrity/canoodled./base/popstra/canoodled/participant(X,Z) :- /film/actor/film./film/performance/film(Y,X), /film/actor/film./film/performance/film(Z,Y).
+/base/popstra/celebrity/dated./base/popstra/dated/participant(X,Z) :- /film/actor/film./film/performance/film(X,Y), /film/actor/film./film/performance/film(Y,Z).
+/base/popstra/celebrity/dated./base/popstra/dated/participant(X,Y) :- /film/film/story_by(X,Y).
+/base/popstra/celebrity/friendship./base/popstra/friendship/participant(X,Y) :- /music/group_member/membership./music/group_membership/group(X,Y).
+/base/popstra/celebrity/friendship./base/popstra/friendship/participant(X,Z) :- /film/director/film(Y,X), /film/director/film(Z,Y).
+/base/popstra/location/vacationers./base/popstra/vacation_choice/vacationer(X,Y) :- /people/person/spouse_s./people/marriage/location_of_ceremony(Y,X).
+/base/popstra/location/vacationers./base/popstra/vacation_choice/vacationer(X,Y) :- /people/person/spouse_s./people/marriage/spouse(Y,X).
+/base/saturdaynightlive/snl_cast_member/seasons./base/saturdaynightlive/snl_season_tenure/cast_members(X,Z) :- /base/saturdaynightlive/snl_cast_member/seasons./base/saturdaynightlive/snl_season_tenure/cast_members(X,Y), /base/saturdaynightlive/snl_cast_member/seasons./base/saturdaynightlive/snl_season_tenure/cast_members(Y,Z).
+/base/saturdaynightlive/snl_cast_member/seasons./base/saturdaynightlive/snl_season_tenure/cast_members(X,Z) :- /base/saturdaynightlive/snl_cast_member/seasons./base/saturdaynightlive/snl_season_tenure/cast_members(X,Y), /base/saturdaynightlive/snl_cast_member/seasons./base/saturdaynightlive/snl_season_tenure/cast_members(Z,Y).
+/base/saturdaynightlive/snl_cast_member/seasons./base/saturdaynightlive/snl_season_tenure/cast_members(X,Z) :- /award/award_winning_work/awards_won./award/award_honor/award_winner(X,Y), /award/award_winning_work/awards_won./award/award_honor/award_winner(Y,Z).
+/base/schemastaging/organization_extra/phone_number./base/schemastaging/phone_sandbox/contact_category(X,Y) :- /organization/organization/child./organization/organization_relationship/child(X,Y).
+/base/schemastaging/organization_extra/phone_number./base/schemastaging/phone_sandbox/contact_category(X,Z) :- /base/schemastaging/organization_extra/phone_number./base/schemastaging/phone_sandbox/contact_category(X,Y), /base/schemastaging/organization_extra/phone_number./base/schemastaging/phone_sandbox/contact_category(Y,Z).
+/base/schemastaging/organization_extra/phone_number./base/schemastaging/phone_sandbox/service_language(X,Z) :- /base/schemastaging/organization_extra/phone_number./base/schemastaging/phone_sandbox/service_location(X,Y), /base/schemastaging/organization_extra/phone_number./base/schemastaging/phone_sandbox/service_location(Y,Z).
+/base/schemastaging/organization_extra/phone_number./base/schemastaging/phone_sandbox/service_language(X,Z) :- /location/country/official_language(X,Y), /people/person/languages(Y,Z).
+/base/schemastaging/organization_extra/phone_number./base/schemastaging/phone_sandbox/service_language(X,Z) :- /people/person/languages(X,Y), /people/person/languages(Y,Z).
+/base/schemastaging/organization_extra/phone_number./base/schemastaging/phone_sandbox/service_location(X,Z) :- /base/schemastaging/organization_extra/phone_number./base/schemastaging/phone_sandbox/service_language(X,Y), /organization/organization/headquarters./location/mailing_address/citytown(Y,Z).
+/base/schemastaging/organization_extra/phone_number./base/schemastaging/phone_sandbox/service_location(X,Z) :- /location/location/adjoin_s./location/adjoining_relationship/adjoins(X,Y), /organization/organization/headquarters./location/mailing_address/country(Y,Z).
+/base/schemastaging/person_extra/net_worth./measurement_unit/dated_money_value/currency(X,Y) :- /film/director/film(X,Y).
+/base/schemastaging/person_extra/net_worth./measurement_unit/dated_money_value/currency(X,Z) :- /film/film/estimated_budget./measurement_unit/dated_money_value/currency(X,Y), /location/statistical_region/gni_per_capita_in_ppp_dollars./measurement_unit/dated_money_value/currency(Y,Z).
+/base/x2010fifaworldcupsouthafrica/world_cup_squad/current_world_cup_squad./base/x2010fifaworldcupsouthafrica/current_world_cup_squad/current_club(X,Y) :- /sports/pro_athlete/teams./sports/sports_team_roster/team(Y,X).
+/base/x2010fifaworldcupsouthafrica/world_cup_squad/current_world_cup_squad./base/x2010fifaworldcupsouthafrica/current_world_cup_squad/current_club(X,Y) :- /sports/pro_athlete/teams./sports/sports_team_roster/team(X,Y).
+/baseball/baseball_team/team_stats./baseball/baseball_team_stats/season(X,Y) :- /film/film/prequel(Y,X).
+/baseball/baseball_team/team_stats./baseball/baseball_team_stats/season(X,Y) :- /film/film/prequel(X,Y).
+/broadcast/content/artist(X,Z) :- /broadcast/content/artist(X,Y), /broadcast/content/artist(Y,Z).
+/broadcast/content/artist(X,Z) :- /influence/influence_node/peers./influence/peer_relationship/peers(X,Y), /influence/influence_node/peers./influence/peer_relationship/peers(Y,Z).
+/business/business_operation/assets./measurement_unit/dated_money_value/currency(X,Z) :- /organization/organization/headquarters./location/mailing_address/citytown(X,Y), /organization/organization/headquarters./location/mailing_address/citytown(Y,Z).
+/business/business_operation/assets./measurement_unit/dated_money_value/currency(X,Z) :- /location/statistical_region/gdp_nominal./measurement_unit/dated_money_value/currency(X,Y), /location/statistical_region/gdp_nominal./measurement_unit/dated_money_value/currency(Y,Z).
+/business/business_operation/industry(X,Z) :- /film/film/production_companies(Y,X), /organization/organization/child./organization/organization_relationship/child(Z,Y).
+/business/business_operation/industry(X,Z) :- /business/business_operation/industry(X,Y), /business/business_operation/industry(Y,Z).
+/business/business_operation/operating_income./measurement_unit/dated_money_value/currency(X,Z) :- /base/schemastaging/organization_extra/phone_number./base/schemastaging/phone_sandbox/service_location(X,Y), /base/schemastaging/organization_extra/phone_number./base/schemastaging/phone_sandbox/service_location(Y,Z).
+/business/business_operation/operating_income./measurement_unit/dated_money_value/currency(X,Z) :- /location/statistical_region/gdp_nominal./measurement_unit/dated_money_value/currency(X,Y), /location/statistical_region/gdp_nominal./measurement_unit/dated_money_value/currency(Y,Z).
+/business/business_operation/revenue./measurement_unit/dated_money_value/currency(X,Z) :- /base/schemastaging/organization_extra/phone_number./base/schemastaging/phone_sandbox/service_location(X,Y), /organization/organization/child./organization/organization_relationship/child(Z,Y).
+/business/business_operation/revenue./measurement_unit/dated_money_value/currency(X,Z) :- /base/schemastaging/person_extra/net_worth./measurement_unit/dated_money_value/currency(X,Y), /base/schemastaging/person_extra/net_worth./measurement_unit/dated_money_value/currency(Y,Z).
+/business/job_title/people_with_this_title./business/employment_tenure/company(X,Z) :- /business/job_title/people_with_this_title./business/employment_tenure/company(X,Y), /business/job_title/people_with_this_title./business/employment_tenure/company(Y,Z).
+/business/job_title/people_with_this_title./business/employment_tenure/company(X,Z) :- /business/job_title/people_with_this_title./business/employment_tenure/company(X,Y), /organization/role/leaders./organization/leadership/organization(Y,Z).
+/business/job_title/people_with_this_title./business/employment_tenure/company(X,Z) :- /base/schemastaging/organization_extra/phone_number./base/schemastaging/phone_sandbox/service_location(Y,X), /organization/organization/place_founded(Z,Y).
+/business/job_title/people_with_this_title./business/employment_tenure/company(X,Z) :- /organization/organization/place_founded(Y,X), /organization/organization/place_founded(Z,Y).
+/business/job_title/people_with_this_title./business/employment_tenure/company(X,Z) :- /award/award_winner/awards_won./award/award_honor/award_winner(Y,X), /organization/organization/place_founded(Z,Y).
+/celebrities/celebrity/celebrity_friends./celebrities/friendship/friend(X,Y) :- /people/person/spouse_s./people/marriage/spouse(X,Y).
+/celebrities/celebrity/celebrity_friends./celebrities/friendship/friend(X,Z) :- /base/x2010fifaworldcupsouthafrica/world_cup_squad/current_world_cup_squad./base/x2010fifaworldcupsouthafrica/current_world_cup_squad/current_club(Y,X), /people/person/spouse_s./people/marriage/location_of_ceremony(Z,Y).
+/celebrities/celebrity/sexual_relationships./celebrities/romantic_relationship/celebrity(X,Z) :- /award/award_category/disciplines_or_subjects(Y,X), /celebrities/celebrity/celebrity_friends./celebrities/friendship/friend(Z,Y).
+/celebrities/celebrity/sexual_relationships./celebrities/romantic_relationship/celebrity(X,Z) :- /base/popstra/celebrity/friendship./base/popstra/friendship/participant(X,Y), /base/popstra/celebrity/friendship./base/popstra/friendship/participant(Y,Z).
+/common/topic/webpage./common/webpage/category(X,Y) :- /sports/sports_position/players./sports/sports_team_roster/position(X,Y).
+/common/topic/webpage./common/webpage/category(X,Z) :- /common/topic/webpage./common/webpage/category(X,Y), /common/topic/webpage./common/webpage/category(Y,Z).
+/dataworld/gardening_hint/split_to(X,Z) :- /location/country/capital(X,Y), /location/country/capital(Y,Z).
+/dataworld/gardening_hint/split_to(X,Z) :- /location/country/capital(X,Y), /education/educational_institution/colors(Z,Y).
+/dataworld/gardening_hint/split_to(X,Y) :- /sports/sports_team/colors(X,Y).
+/education/educational_degree/people_with_this_degree./education/education/institution(X,Z) :- /education/educational_degree/people_with_this_degree./education/education/student(X,Y), /education/educational_degree/people_with_this_degree./education/education/student(Y,Z).
+/education/educational_degree/people_with_this_degree./education/education/institution(X,Z) :- /organization/organization/child./organization/organization_relationship/child(X,Y), /education/educational_institution/students_graduates./education/education/student(Z,Y).
+/education/educational_degree/people_with_this_degree./education/education/major_field_of_study(X,Z) :- /education/educational_degree/people_with_this_degree./education/education/major_field_of_study(X,Y), /education/educational_degree/people_with_this_degree./education/education/major_field_of_study(Y,Z).
+/education/educational_degree/people_with_this_degree./education/education/major_field_of_study(X,Z) :- /education/field_of_study/students_majoring./education/education/student(Y,X), /education/field_of_study/students_majoring./education/education/student(Z,Y).
+/education/educational_degree/people_with_this_degree./education/education/student(X,Z) :- /education/educational_degree/people_with_this_degree./education/education/major_field_of_study(X,Y), /education/educational_degree/people_with_this_degree./education/education/major_field_of_study(Y,Z).
+/education/educational_degree/people_with_this_degree./education/education/student(X,Y) :- /education/field_of_study/students_majoring./education/education/student(X,Y).
+/education/educational_institution/campuses(X,Y) :- /film/film/prequel(Y,X).
+/education/educational_institution/campuses(X,Y) :- /film/film/prequel(X,Y).
+/education/educational_institution/colors(X,Z) :- /sports/professional_sports_team/draft_picks./sports/sports_league_draft_pick/school(Y,X), /people/person/sibling_s./people/sibling_relationship/sibling(Z,Y).
+/education/educational_institution/colors(X,Z) :- /sports/sports_team/colors(X,Y), /sports/sports_team/colors(Y,Z).
+/education/educational_institution/school_type(X,Z) :- /sports/sports_team/roster./basketball/basketball_roster_position/position(X,Y), /organization/organization/child./organization/organization_relationship/child(Y,Z).
+/education/educational_institution/school_type(X,Z) :- /education/educational_institution/school_type(X,Y), /education/educational_institution/school_type(Y,Z).
+/education/educational_institution/students_graduates./education/education/major_field_of_study(X,Z) :- /education/educational_institution/students_graduates./education/education/student(X,Y), /education/educational_institution/students_graduates./education/education/student(Y,Z).
+/education/educational_institution/students_graduates./education/education/major_field_of_study(X,Z) :- /education/field_of_study/students_majoring./education/education/student(Y,X), /education/field_of_study/students_majoring./education/education/student(Z,Y).
+/education/educational_institution/students_graduates./education/education/student(X,Z) :- /education/educational_institution/students_graduates./education/education/student(X,Y), /education/educational_degree/people_with_this_degree./education/education/institution(Z,Y).
+/education/educational_institution/students_graduates./education/education/student(X,Y) :- /influence/influence_node/peers./influence/peer_relationship/peers(Y,X).
+/education/educational_institution_campus/educational_institution(X,Y) :- /film/film/prequel(Y,X).
+/education/educational_institution_campus/educational_institution(X,Y) :- /film/film/prequel(X,Y).
+/education/field_of_study/students_majoring./education/education/major_field_of_study(X,Z) :- /education/field_of_study/students_majoring./education/education/student(X,Y), /education/field_of_study/students_majoring./education/education/student(Y,Z).
+/education/field_of_study/students_majoring./education/education/major_field_of_study(X,Z) :- /education/field_of_study/students_majoring./education/education/student(Y,X), /education/field_of_study/students_majoring./education/education/student(Z,Y).
+/education/field_of_study/students_majoring./education/education/student(X,Z) :- /business/business_operation/industry(Y,X), /education/field_of_study/students_majoring./education/education/major_field_of_study(Y,Z).
+/education/field_of_study/students_majoring./education/education/student(X,Z) :- /business/business_operation/industry(Y,X), /education/field_of_study/students_majoring./education/education/student(Y,Z).
+/education/field_of_study/students_majoring./education/education/student(X,Z) :- /tv/tv_personality/tv_regular_appearances./tv/tv_regular_personal_appearance/program(Y,X), /tv/tv_personality/tv_regular_appearances./tv/tv_regular_personal_appearance/program(Z,Y).
+/education/university/domestic_tuition./measurement_unit/dated_money_value/currency(X,Z) :- /education/educational_institution/students_graduates./education/education/student(X,Y), /education/educational_institution/students_graduates./education/education/student(Y,Z).
+/education/university/domestic_tuition./measurement_unit/dated_money_value/currency(X,Z) :- /location/statistical_region/gdp_nominal./measurement_unit/dated_money_value/currency(X,Y), /location/statistical_region/gdp_nominal./measurement_unit/dated_money_value/currency(Y,Z).
+/education/university/fraternities_and_sororities(X,Y) :- /film/film/prequel(Y,X).
+/education/university/fraternities_and_sororities(X,Z) :- /common/topic/webpage./common/webpage/category(Y,X), /common/topic/webpage./common/webpage/category(Z,Y).
+/education/university/international_tuition./measurement_unit/dated_money_value/currency(X,Z) :- /common/topic/webpage./common/webpage/category(X,Y), /common/topic/webpage./common/webpage/category(Y,Z).
+/education/university/international_tuition./measurement_unit/dated_money_value/currency(X,Z) :- /location/statistical_region/gni_per_capita_in_ppp_dollars./measurement_unit/dated_money_value/currency(X,Y), /location/statistical_region/gni_per_capita_in_ppp_dollars./measurement_unit/dated_money_value/currency(Y,Z).
+/education/university/local_tuition./measurement_unit/dated_money_value/currency(X,Z) :- /education/educational_institution/students_graduates./education/education/student(X,Y), /location/location/contains(Z,Y).
+/education/university/local_tuition./measurement_unit/dated_money_value/currency(X,Z) :- /location/statistical_region/gni_per_capita_in_ppp_dollars./measurement_unit/dated_money_value/currency(X,Y), /location/statistical_region/gni_per_capita_in_ppp_dollars./measurement_unit/dated_money_value/currency(Y,Z).
+/film/actor/dubbing_performances./film/dubbing_performance/language(X,Z) :- /film/film/dubbing_performances./film/dubbing_performance/actor(Y,X), /film/film/dubbing_performances./film/dubbing_performance/actor(Z,Y).
+/film/actor/dubbing_performances./film/dubbing_performance/language(X,Z) :- /location/country/official_language(X,Y), /location/country/official_language(Y,Z).
+/film/actor/film./film/performance/film(X,Y) :- /music/group_member/membership./music/group_membership/group(X,Y).
+/film/actor/film./film/performance/film(X,Y) :- /film/film/prequel(Y,X).
+/film/actor/film./film/performance/special_performance_type(X,Y) :- /film/film/personal_appearances./film/personal_film_appearance/person(Y,X).
+/film/actor/film./film/performance/special_performance_type(X,Z) :- /film/special_film_performance_type/film_performance_type./film/performance/film(Y,X), /film/special_film_performance_type/film_performance_type./film/performance/film(Z,Y).
+/film/director/film(X,Z) :- /film/director/film(X,Y), /film/director/film(Y,Z).
+/film/director/film(X,Z) :- /film/director/film(X,Y), /film/film/written_by(Z,Y).
+/film/director/film(X,Z) :- /film/film/prequel(Y,X), /film/film/written_by(Z,Y).
+/film/film/cinematography(X,Z) :- /film/film/executive_produced_by(X,Y), /award/award_nominated_work/award_nominations./award/award_nomination/nominated_for(Y,Z).
+/film/film/cinematography(X,Z) :- /film/film/cinematography(X,Y), /film/film/cinematography(Y,Z).
+/film/film/costume_design_by(X,Z) :- /film/film/story_by(X,Y), /film/film/prequel(Z,Y).
+/film/film/costume_design_by(X,Z) :- /film/film/costume_design_by(X,Y), /film/film/costume_design_by(Y,Z).
+/film/film/country(X,Y) :- /film/director/film(Y,X).
+/film/film/country(X,Z) :- /location/location/adjoin_s./location/adjoining_relationship/adjoins(X,Y), /people/person/nationality(Y,Z).
+/film/film/country(X,Z) :- /location/location/adjoin_s./location/adjoining_relationship/adjoins(X,Y), /film/film/country(Y,Z).
+/film/film/distributors./film/film_film_distributor_relationship/film_distribution_medium(X,Z) :- /film/film/prequel(Y,X), /film/film/prequel(Z,Y).
+/film/film/distributors./film/film_film_distributor_relationship/film_distribution_medium(X,Z) :- /film/film/distributors./film/film_film_distributor_relationship/film_distribution_medium(X,Y), /film/film/distributors./film/film_film_distributor_relationship/film_distribution_medium(Y,Z).
+/film/film/distributors./film/film_film_distributor_relationship/region(X,Z) :- /film/film/distributors./film/film_film_distributor_relationship/region(X,Y), /film/film/distributors./film/film_film_distributor_relationship/region(Y,Z).
+/film/film/distributors./film/film_film_distributor_relationship/region(X,Z) :- /location/statistical_region/places_exported_to./location/imports_and_exports/exported_to(X,Y), /location/statistical_region/places_exported_to./location/imports_and_exports/exported_to(Y,Z).
+/film/film/dubbing_performances./film/dubbing_performance/actor(X,Z) :- /film/special_film_performance_type/film_performance_type./film/performance/film(Y,X), /film/film/prequel(Y,Z).
+/film/film/dubbing_performances./film/dubbing_performance/actor(X,Z) :- /film/special_film_performance_type/film_performance_type./film/performance/film(Y,X), /film/film/prequel(Z,Y).
+/film/film/dubbing_performances./film/dubbing_performance/actor(X,Z) :- /film/film/prequel(X,Y), /film/film/dubbing_performances./film/dubbing_performance/actor(Y,Z).
+/film/film/edited_by(X,Z) :- /film/special_film_performance_type/film_performance_type./film/performance/film(Y,X), /film/film/prequel(Z,Y).
+/film/film/edited_by(X,Z) :- /film/film/other_crew./film/film_crew_gig/crewmember(X,Y), /film/film/other_crew./film/film_crew_gig/crewmember(Y,Z).
+/film/film/estimated_budget./measurement_unit/dated_money_value/currency(X,Y) :- /film/actor/film./film/performance/film(Y,X).
+/film/film/estimated_budget./measurement_unit/dated_money_value/currency(X,Z) :- /location/statistical_region/gni_per_capita_in_ppp_dollars./measurement_unit/dated_money_value/currency(X,Y), /location/statistical_region/gni_per_capita_in_ppp_dollars./measurement_unit/dated_money_value/currency(Y,Z).
+/film/film/executive_produced_by(X,Z) :- /film/film/executive_produced_by(X,Y), /film/film/executive_produced_by(Y,Z).
+/film/film/executive_produced_by(X,Z) :- /film/film/executive_produced_by(X,Y), /film/film/executive_produced_by(Y,Z).
+/film/film/featured_film_locations(X,Y) :- /film/film/story_by(X,Y).
+/film/film/featured_film_locations(X,Y) :- /people/person/place_of_birth(X,Y).
+/film/film/film_art_direction_by(X,Y) :- /film/film_set_designer/film_sets_designed(Y,X).
+/film/film/film_art_direction_by(X,Z) :- /film/film_set_designer/film_sets_designed(Y,X), /film/film/film_art_direction_by(Y,Z).
+/film/film/film_festivals(X,Y) :- /award/award_nominated_work/award_nominations./award/award_nomination/nominated_for(X,Y).
+/film/film/film_festivals(X,Z) :- /time/event/instance_of_recurring_event(Y,X), /time/event/instance_of_recurring_event(Z,Y).
+/film/film/film_format(X,Y) :- /film/film/prequel(Y,X).
+/film/film/film_format(X,Z) :- /film/film/film_format(X,Y), /film/film/film_format(Y,Z).
+/film/film/film_production_design_by(X,Y) :- /award/award_nominated_work/award_nominations./award/award_nomination/nominated_for(Y,X).
+/film/film/film_production_design_by(X,Z) :- /film/film/film_art_direction_by(X,Y), /film/film/film_art_direction_by(Y,Z).
+/film/film/film_production_design_by(X,Z) :- /film/film_set_designer/film_sets_designed(Y,X), /film/film/film_art_direction_by(Y,Z).
+/film/film/genre(X,Y) :- /film/film/prequel(Y,X).
+/film/film/genre(X,Z) :- /education/field_of_study/students_majoring./education/education/major_field_of_study(Y,X), /award/award_category/disciplines_or_subjects(Y,Z).
+/film/film/language(X,Y) :- /film/actor/film./film/performance/film(Y,X).
+/film/film/language(X,Z) :- /location/country/official_language(X,Y), /base/schemastaging/organization_extra/phone_number./base/schemastaging/phone_sandbox/service_language(Y,Z).
+/film/film/music(X,Z) :- /film/film/story_by(X,Y), /film/film/story_by(Y,Z).
+/film/film/music(X,Z) :- /film/film/music(X,Y), /film/film/music(Y,Z).
+/film/film/other_crew./film/film_crew_gig/crewmember(X,Y) :- /film/film/prequel(Y,X).
+/film/film/other_crew./film/film_crew_gig/crewmember(X,Z) :- /film/film/other_crew./film/film_crew_gig/crewmember(X,Y), /film/film/other_crew./film/film_crew_gig/crewmember(Y,Z).
+/film/film/other_crew./film/film_crew_gig/film_crew_role(X,Y) :- /film/film/prequel(Y,X).
+/film/film/other_crew./film/film_crew_gig/film_crew_role(X,Z) :- /people/profession/specialization_of(Y,X), /film/film/other_crew./film/film_crew_gig/film_crew_role(Y,Z).
+/film/film/personal_appearances./film/personal_film_appearance/person(X,Z) :- /film/film/personal_appearances./film/personal_film_appearance/person(X,Y), /film/film/personal_appearances./film/personal_film_appearance/person(Y,Z).
+/film/film/personal_appearances./film/personal_film_appearance/person(X,Y) :- /film/film/personal_appearances./film/personal_film_appearance/person(X,Y).
+/film/film/prequel(X,Z) :- /film/film/story_by(X,Y), /film/actor/film./film/performance/film(Z,Y).
+/film/film/prequel(X,Z) :- /film/film/prequel(Y,X), /film/film/film_art_direction_by(Z,Y).
+/film/film/produced_by(X,Z) :- /film/film/written_by(X,Y), /film/film/prequel(Y,Z).
+/film/film/produced_by(X,Z) :- /film/film/written_by(X,Y), /organization/organization_founder/organizations_founded(Z,Y).
+/film/film/produced_by(X,Z) :- /film/film/produced_by(X,Y), /film/film/produced_by(Y,Z).
+/film/film/production_companies(X,Y) :- /film/film/prequel(Y,X).
+/film/film/production_companies(X,Z) :- /organization/organization_founder/organizations_founded(X,Y), /film/film/production_companies(Y,Z).
+/film/film/release_date_s./film/film_regional_release_date/film_regional_debut_venue(X,Z) :- /film/film/film_festivals(X,Y), /film/film/film_festivals(Y,Z).
+/film/film/release_date_s./film/film_regional_release_date/film_regional_debut_venue(X,Z) :- /time/event/instance_of_recurring_event(X,Y), /music/artist/origin(Y,Z).
+/film/film/release_date_s./film/film_regional_release_date/film_regional_debut_venue(X,Z) :- /time/event/locations(X,Y), /music/artist/origin(Y,Z).
+/film/film/release_date_s./film/film_regional_release_date/film_release_distribution_medium(X,Y) :- /award/award_winning_work/awards_won./award/award_honor/honored_for(X,Y).
+/film/film/release_date_s./film/film_regional_release_date/film_release_distribution_medium(X,Z) :- /film/film/release_date_s./film/film_regional_release_date/film_release_distribution_medium(X,Y), /film/film/release_date_s./film/film_regional_release_date/film_release_distribution_medium(Y,Z).
+/film/film/release_date_s./film/film_regional_release_date/film_release_region(X,Z) :- /sports/sports_team/colors(X,Y), /film/film/dubbing_performances./film/dubbing_performance/actor(Y,Z).
+/film/film/release_date_s./film/film_regional_release_date/film_release_region(X,Z) :- /location/location/adjoin_s./location/adjoining_relationship/adjoins(X,Y), /film/film/release_date_s./film/film_regional_release_date/film_release_region(Y,Z).
+/film/film/runtime./film/film_cut/film_release_region(X,Y) :- /film/film/estimated_budget./measurement_unit/dated_money_value/currency(X,Y).
+/film/film/runtime./film/film_cut/film_release_region(X,Z) :- /location/location/adjoin_s./location/adjoining_relationship/adjoins(X,Y), /film/film/release_date_s./film/film_regional_release_date/film_release_region(Y,Z).
+/film/film/story_by(X,Z) :- /film/film/story_by(X,Y), /film/film/story_by(Y,Z).
+/film/film/story_by(X,Z) :- /film/film/story_by(X,Y), /film/film/story_by(Y,Z).
+/film/film/written_by(X,Y) :- /film/film/prequel(X,Y).
+/film/film/written_by(X,Z) :- /film/film/written_by(X,Y), /film/film/written_by(Y,Z).
+/film/film_distributor/films_distributed./film/film_film_distributor_relationship/film(X,Z) :- /film/film_distributor/films_distributed./film/film_film_distributor_relationship/film(X,Y), /film/film/prequel(Z,Y).
+/film/film_distributor/films_distributed./film/film_film_distributor_relationship/film(X,Y) :- /film/film/prequel(Y,X).
+/film/film_set_designer/film_sets_designed(X,Z) :- /film/film/film_art_direction_by(Y,X), /film/film/film_art_direction_by(Z,Y).
+/film/film_set_designer/film_sets_designed(X,Z) :- /award/award_nominated_work/award_nominations./award/award_nomination/nominated_for(X,Y), /film/film/film_art_direction_by(Z,Y).
+/film/film_subject/films(X,Z) :- /film/film_subject/films(X,Y), /base/aareas/schema/administrative_area/capital(Y,Z).
+/film/film_subject/films(X,Y) :- /film/film/prequel(Y,X).
+/film/person_or_entity_appearing_in_film/films./film/personal_film_appearance/type_of_appearance(X,Y) :- /people/person/spouse_s./people/marriage/spouse(Y,X).
+/film/person_or_entity_appearing_in_film/films./film/personal_film_appearance/type_of_appearance(X,Z) :- /film/person_or_entity_appearing_in_film/films./film/personal_film_appearance/type_of_appearance(X,Y), /film/person_or_entity_appearing_in_film/films./film/personal_film_appearance/type_of_appearance(Y,Z).
+/film/special_film_performance_type/film_performance_type./film/performance/film(X,Z) :- /film/actor/film./film/performance/special_performance_type(Y,X), /film/actor/film./film/performance/special_performance_type(Z,Y).
+/film/special_film_performance_type/film_performance_type./film/performance/film(X,Z) :- /film/film/prequel(X,Y), /film/film/personal_appearances./film/personal_film_appearance/person(Z,Y).
+/food/food/nutrients./food/nutrition_fact/nutrient(X,Z) :- /film/film/personal_appearances./film/personal_film_appearance/person(X,Y), /film/film/dubbing_performances./film/dubbing_performance/actor(Y,Z).
+/food/food/nutrients./food/nutrition_fact/nutrient(X,Z) :- /food/food/nutrients./food/nutrition_fact/nutrient(X,Y), /sports/sports_team_location/teams(Z,Y).
+/government/government_office_category/officeholders./government/government_position_held/jurisdiction_of_office(X,Z) :- /government/government_office_category/officeholders./government/government_position_held/jurisdiction_of_office(X,Y), /government/government_office_category/officeholders./government/government_position_held/jurisdiction_of_office(Y,Z).
+/government/government_office_category/officeholders./government/government_position_held/jurisdiction_of_office(X,Y) :- /organization/organization_member/member_of./organization/organization_membership/organization(Y,X).
+/government/governmental_body/members./government/government_position_held/legislative_sessions(X,Z) :- /government/governmental_body/members./government/government_position_held/legislative_sessions(X,Y), /government/governmental_body/members./government/government_position_held/legislative_sessions(Y,Z).
+/government/governmental_body/members./government/government_position_held/legislative_sessions(X,Z) :- /government/legislative_session/members./government/government_position_held/legislative_sessions(Y,X), /government/legislative_session/members./government/government_position_held/legislative_sessions(Z,Y).
+/government/legislative_session/members./government/government_position_held/district_represented(X,Z) :- /government/legislative_session/members./government/government_position_held/district_represented(X,Y), /government/legislative_session/members./government/government_position_held/district_represented(Y,Z).
+/government/legislative_session/members./government/government_position_held/district_represented(X,Z) :- /government/legislative_session/members./government/government_position_held/district_represented(X,Y), /government/legislative_session/members./government/government_position_held/district_represented(Y,Z).
+/government/legislative_session/members./government/government_position_held/legislative_sessions(X,Z) :- /government/legislative_session/members./government/government_position_held/legislative_sessions(Y,X), /government/legislative_session/members./government/government_position_held/legislative_sessions(Z,Y).
+/government/legislative_session/members./government/government_position_held/legislative_sessions(X,Z) :- /government/legislative_session/members./government/government_position_held/legislative_sessions(Y,X), /government/legislative_session/members./government/government_position_held/legislative_sessions(Z,Y).
+/government/political_party/politicians_in_this_party./government/political_party_tenure/politician(X,Z) :- /government/political_party/politicians_in_this_party./government/political_party_tenure/politician(X,Y), /government/political_party/politicians_in_this_party./government/political_party_tenure/politician(Y,Z).
+/government/political_party/politicians_in_this_party./government/political_party_tenure/politician(X,Y) :- /base/biblioness/bibs_location/state(Y,X).
+/government/politician/government_positions_held./government/government_position_held/basic_title(X,Z) :- /government/politician/government_positions_held./government/government_position_held/jurisdiction_of_office(X,Y), /award/award_winner/awards_won./award/award_honor/award_winner(Z,Y).
+/government/politician/government_positions_held./government/government_position_held/basic_title(X,Z) :- /government/politician/government_positions_held./government/government_position_held/jurisdiction_of_office(X,Y), /people/person/employment_history./business/employment_tenure/company(Y,Z).
+/government/politician/government_positions_held./government/government_position_held/basic_title(X,Z) :- /government/government_office_category/officeholders./government/government_position_held/jurisdiction_of_office(Y,X), /government/government_office_category/officeholders./government/government_position_held/jurisdiction_of_office(Z,Y).
+/government/politician/government_positions_held./government/government_position_held/jurisdiction_of_office(X,Z) :- /government/politician/government_positions_held./government/government_position_held/jurisdiction_of_office(X,Y), /government/politician/government_positions_held./government/government_position_held/jurisdiction_of_office(Y,Z).
+/government/politician/government_positions_held./government/government_position_held/jurisdiction_of_office(X,Z) :- /base/biblioness/bibs_location/state(X,Y), /location/country/second_level_divisions(Z,Y).
+/government/politician/government_positions_held./government/government_position_held/legislative_sessions(X,Z) :- /government/politician/government_positions_held./government/government_position_held/legislative_sessions(X,Y), /government/politician/government_positions_held./government/government_position_held/legislative_sessions(Y,Z).
+/government/politician/government_positions_held./government/government_position_held/legislative_sessions(X,Z) :- /government/legislative_session/members./government/government_position_held/legislative_sessions(Y,X), /government/legislative_session/members./government/government_position_held/legislative_sessions(Z,Y).
+/government/politician/government_positions_held./government/government_position_held/legislative_sessions(X,Z) :- /government/politician/government_positions_held./government/government_position_held/legislative_sessions(X,Y), /government/legislative_session/members./government/government_position_held/legislative_sessions(Z,Y).
+/ice_hockey/hockey_team/current_roster./sports/sports_team_roster/position(X,Z) :- /ice_hockey/hockey_team/current_roster./sports/sports_team_roster/position(X,Y), /ice_hockey/hockey_team/current_roster./sports/sports_team_roster/position(Y,Z).
+/ice_hockey/hockey_team/current_roster./sports/sports_team_roster/position(X,Z) :- /sports/sports_position/players./sports/sports_team_roster/position(Y,X), /sports/sports_position/players./sports/sports_team_roster/position(Z,Y).
+/influence/influence_node/influenced_by(X,Y) :- /film/film/prequel(X,Y).
+/influence/influence_node/influenced_by(X,Y) :- /influence/influence_node/influenced_by(X,Y).
+/influence/influence_node/peers./influence/peer_relationship/peers(X,Z) :- /film/film/story_by(Y,X), /film/film/story_by(Z,Y).
+/influence/influence_node/peers./influence/peer_relationship/peers(X,Z) :- /film/film/story_by(X,Y), /film/film/story_by(Y,Z).
+/language/human_language/countries_spoken_in(X,Z) :- /location/country/official_language(Y,X), /location/country/official_language(Z,Y).
+/language/human_language/countries_spoken_in(X,Z) :- /people/ethnicity/geographic_distribution(X,Y), /people/person/nationality(Y,Z).
+/location/administrative_division/country(X,Z) :- /government/politician/government_positions_held./government/government_position_held/jurisdiction_of_office(Y,X), /base/biblioness/bibs_location/state(Z,Y).
+/location/administrative_division/country(X,Z) :- /location/location/time_zones(X,Y), /base/biblioness/bibs_location/state(Z,Y).
+/location/administrative_division/country(X,Z) :- /people/profession/specialization_of(Y,X), /location/administrative_division/country(Y,Z).
+/location/capital_of_administrative_division/capital_of./location/administrative_division_capital_relationship/administrative_division(X,Z) :- /location/country/second_level_divisions(Y,X), /location/country/second_level_divisions(Z,Y).
+/location/capital_of_administrative_division/capital_of./location/administrative_division_capital_relationship/administrative_division(X,Z) :- /location/administrative_division/country(Y,X), /location/administrative_division/country(Z,Y).
+/location/country/capital(X,Z) :- /people/person/nationality(Y,X), /olympics/olympic_participating_country/medals_won./olympics/olympic_medal_honor/olympics(Y,Z).
+/location/country/capital(X,Z) :- /olympics/olympic_participating_country/medals_won./olympics/olympic_medal_honor/olympics(X,Y), /olympics/olympic_participating_country/medals_won./olympics/olympic_medal_honor/olympics(Y,Z).
+/location/country/capital(X,Z) :- /people/deceased_person/place_of_death(X,Y), /people/deceased_person/place_of_death(Y,Z).
+/location/country/form_of_government(X,Y) :- /location/location/adjoin_s./location/adjoining_relationship/adjoins(Y,X).
+/location/country/form_of_government(X,Z) :- /location/country/form_of_government(X,Y), /location/country/form_of_government(Y,Z).
+/location/country/official_language(X,Z) :- /organization/organization_member/member_of./organization/organization_membership/organization(X,Y), /location/location/adjoin_s./location/adjoining_relationship/adjoins(Z,Y).
+/location/country/official_language(X,Z) :- /people/person/languages(X,Y), /base/schemastaging/organization_extra/phone_number./base/schemastaging/phone_sandbox/service_language(Y,Z).
+/location/country/official_language(X,Z) :- /location/country/official_language(X,Y), /base/schemastaging/organization_extra/phone_number./base/schemastaging/phone_sandbox/service_language(Y,Z).
+/location/country/second_level_divisions(X,Z) :- /location/country/second_level_divisions(X,Y), /location/country/second_level_divisions(Y,Z).
+/location/country/second_level_divisions(X,Z) :- /base/biblioness/bibs_location/state(X,Y), /location/location/time_zones(Z,Y).
+/location/hud_county_place/county(X,Z) :- /base/biblioness/bibs_location/state(X,Y), /base/biblioness/bibs_location/state(Y,Z).
+/location/hud_county_place/county(X,Z) :- /location/hud_county_place/county(X,Y), /location/hud_county_place/county(Y,Z).
+/location/hud_county_place/place(X,Y) :- /film/film/prequel(Y,X).
+/location/hud_county_place/place(X,Y) :- /film/film/prequel(X,Y).
+/location/hud_foreclosure_area/estimated_number_of_mortgages./measurement_unit/dated_integer/source(X,Y) :- /location/capital_of_administrative_division/capital_of./location/administrative_division_capital_relationship/administrative_division(Y,X).
+/location/hud_foreclosure_area/estimated_number_of_mortgages./measurement_unit/dated_integer/source(X,Z) :- /location/hud_foreclosure_area/estimated_number_of_mortgages./measurement_unit/dated_integer/source(X,Y), /location/hud_foreclosure_area/estimated_number_of_mortgages./measurement_unit/dated_integer/source(Y,Z).
+/location/location/adjoin_s./location/adjoining_relationship/adjoins(X,Z) :- /sports/sports_team_location/teams(X,Y), /time/event/locations(Z,Y).
+/location/location/adjoin_s./location/adjoining_relationship/adjoins(X,Z) :- /location/location/adjoin_s./location/adjoining_relationship/adjoins(X,Y), /sports/sports_team_location/teams(Z,Y).
+/location/location/contains(X,Z) :- /base/biblioness/bibs_location/country(Y,X), /location/hud_county_place/county(Z,Y).
+/location/location/contains(X,Z) :- /base/biblioness/bibs_location/state(X,Y), /people/person/place_of_birth(Y,Z).
+/location/location/partially_contains(X,Z) :- /people/person/sibling_s./people/sibling_relationship/sibling(Y,X), /location/location/partially_contains(Y,Z).
+/location/location/partially_contains(X,Z) :- /location/location/adjoin_s./location/adjoining_relationship/adjoins(X,Y), /people/person/nationality(Y,Z).
+/location/location/time_zones(X,Y) :- /location/capital_of_administrative_division/capital_of./location/administrative_division_capital_relationship/administrative_division(Y,X).
+/location/location/time_zones(X,Z) :- /location/location/time_zones(X,Y), /location/location/time_zones(Y,Z).
+/location/statistical_region/gdp_nominal./measurement_unit/dated_money_value/currency(X,Z) :- /organization/organization/headquarters./location/mailing_address/state_province_region(Y,X), /organization/organization/headquarters./location/mailing_address/state_province_region(Z,Y).
+/location/statistical_region/gdp_nominal./measurement_unit/dated_money_value/currency(X,Z) :- /location/statistical_region/gni_per_capita_in_ppp_dollars./measurement_unit/dated_money_value/currency(X,Y), /location/statistical_region/gni_per_capita_in_ppp_dollars./measurement_unit/dated_money_value/currency(Y,Z).
+/location/statistical_region/gdp_nominal_per_capita./measurement_unit/dated_money_value/currency(X,Z) :- /base/popstra/location/vacationers./base/popstra/vacation_choice/vacationer(X,Y), /sports/sports_team_location/teams(Y,Z).
+/location/statistical_region/gdp_nominal_per_capita./measurement_unit/dated_money_value/currency(X,Z) :- /location/statistical_region/gni_per_capita_in_ppp_dollars./measurement_unit/dated_money_value/currency(X,Y), /location/statistical_region/gni_per_capita_in_ppp_dollars./measurement_unit/dated_money_value/currency(Y,Z).
+/location/statistical_region/places_exported_to./location/imports_and_exports/exported_to(X,Y) :- /location/statistical_region/gdp_nominal_per_capita./measurement_unit/dated_money_value/currency(X,Y).
+/location/statistical_region/places_exported_to./location/imports_and_exports/exported_to(X,Z) :- /location/statistical_region/gni_per_capita_in_ppp_dollars./measurement_unit/dated_money_value/currency(Y,X), /sports/sports_team/roster./basketball/basketball_roster_position/position(Z,Y).
+/location/statistical_region/religions./location/religion_percentage/religion(X,Z) :- /sports/sports_team_location/teams(X,Y), /location/location/adjoin_s./location/adjoining_relationship/adjoins(Z,Y).
+/location/statistical_region/religions./location/religion_percentage/religion(X,Z) :- /people/person/religion(X,Y), /people/person/religion(Y,Z).
+/location/statistical_region/rent50_2./measurement_unit/dated_money_value/currency(X,Z) :- /location/country/second_level_divisions(Y,X), /base/biblioness/bibs_location/country(Y,Z).
+/location/statistical_region/rent50_2./measurement_unit/dated_money_value/currency(X,Z) :- /location/country/second_level_divisions(Y,X), /location/country/second_level_divisions(Z,Y).
+/location/statistical_region/rent50_2./measurement_unit/dated_money_value/currency(X,Z) :- /location/statistical_region/gni_per_capita_in_ppp_dollars./measurement_unit/dated_money_value/currency(X,Y), /location/statistical_region/gni_per_capita_in_ppp_dollars./measurement_unit/dated_money_value/currency(Y,Z).
+/location/us_county/county_seat(X,Y) :- /film/film/prequel(Y,X).
+/location/us_county/county_seat(X,Y) :- /film/film/prequel(X,Y).
+/media_common/netflix_genre/titles(X,Z) :- /media_common/netflix_genre/titles(X,Y), /organization/organization/child./organization/organization_relationship/child(Y,Z).
+/media_common/netflix_genre/titles(X,Y) :- /film/actor/film./film/performance/film(X,Y).
+/medicine/disease/notable_people_with_this_condition(X,Z) :- /medicine/disease/notable_people_with_this_condition(X,Y), /medicine/disease/notable_people_with_this_condition(Y,Z).
+/medicine/disease/notable_people_with_this_condition(X,Y) :- /people/person/spouse_s./people/marriage/spouse(X,Y).
+/medicine/disease/risk_factors(X,Z) :- /medicine/disease/notable_people_with_this_condition(X,Y), /people/cause_of_death/people(Y,Z).
+/medicine/disease/risk_factors(X,Z) :- /people/person/gender(X,Y), /people/person/gender(Y,Z).
+/medicine/symptom/symptom_of(X,Z) :- /medicine/symptom/symptom_of(X,Y), /time/event/locations(Z,Y).
+/medicine/symptom/symptom_of(X,Y) :- /film/film/prequel(X,Y).
+/military/military_combatant/military_conflicts./military/military_combatant_group/combatants(X,Z) :- /military/military_combatant/military_conflicts./military/military_combatant_group/combatants(X,Y), /military/military_combatant/military_conflicts./military/military_combatant_group/combatants(Y,Z).
+/military/military_combatant/military_conflicts./military/military_combatant_group/combatants(X,Z) :- /time/event/locations(X,Y), /sports/sports_team/roster./basketball/basketball_roster_position/position(Z,Y).
+/military/military_conflict/combatants./military/military_combatant_group/combatants(X,Z) :- /military/military_conflict/combatants./military/military_combatant_group/combatants(X,Y), /military/military_conflict/combatants./military/military_combatant_group/combatants(Y,Z).
+/military/military_conflict/combatants./military/military_combatant_group/combatants(X,Y) :- /military/military_combatant/military_conflicts./military/military_combatant_group/combatants(Y,X).
+/music/artist/contribution./music/recording_contribution/performance_role(X,Z) :- /music/artist/contribution./music/recording_contribution/performance_role(X,Y), /music/artist/contribution./music/recording_contribution/performance_role(Y,Z).
+/music/artist/contribution./music/recording_contribution/performance_role(X,Z) :- /music/performance_role/guest_performances./music/recording_contribution/performance_role(X,Y), /music/performance_role/guest_performances./music/recording_contribution/performance_role(Y,Z).
+/music/artist/origin(X,Y) :- /music/group_member/membership./music/group_membership/group(Y,X).
+/music/artist/origin(X,Z) :- /people/person/places_lived./people/place_lived/location(X,Y), /music/artist/origin(Y,Z).
+/music/artist/origin(X,Z) :- /people/person/places_lived./people/place_lived/location(X,Y), /sports/sports_team_location/teams(Z,Y).
+/music/artist/track_contributions./music/track_contribution/role(X,Z) :- /music/artist/track_contributions./music/track_contribution/role(X,Y), /music/group_member/membership./music/group_membership/group(Y,Z).
+/music/artist/track_contributions./music/track_contribution/role(X,Z) :- /music/artist/track_contributions./music/track_contribution/role(X,Y), /music/artist/track_contributions./music/track_contribution/role(Y,Z).
+/music/genre/artists(X,Z) :- /award/award_category/disciplines_or_subjects(Y,X), /award/award_category/disciplines_or_subjects(Z,Y).
+/music/genre/artists(X,Y) :- /music/group_member/membership./music/group_membership/group(Y,X).
+/music/genre/parent_genre(X,Y) :- /film/film/prequel(X,Y).
+/music/genre/parent_genre(X,Z) :- /music/genre/artists(Y,X), /music/genre/artists(Z,Y).
+/music/group_member/membership./music/group_membership/group(X,Z) :- /film/director/film(X,Y), /music/group_member/membership./music/group_membership/group(Y,Z).
+/music/group_member/membership./music/group_membership/group(X,Z) :- /music/group_member/membership./music/group_membership/group(X,Y), /music/group_member/membership./music/group_membership/group(Y,Z).
+/music/group_member/membership./music/group_membership/role(X,Z) :- /music/group_member/membership./music/group_membership/group(X,Y), /music/group_member/membership./music/group_membership/group(Y,Z).
+/music/group_member/membership./music/group_membership/role(X,Z) :- /music/performance_role/guest_performances./music/recording_contribution/performance_role(X,Y), /music/group_member/membership./music/group_membership/role(Y,Z).
+/music/instrument/family(X,Y) :- /film/film/prequel(Y,X).
+/music/instrument/family(X,Z) :- /music/instrument/family(X,Y), /music/instrument/family(Y,Z).
+/music/instrument/instrumentalists(X,Z) :- /music/instrument/instrumentalists(X,Y), /music/performance_role/guest_performances./music/recording_contribution/performance_role(Z,Y).
+/music/instrument/instrumentalists(X,Y) :- /tv/tv_producer/programs_produced./tv/tv_producer_term/program(Y,X).
+/music/performance_role/guest_performances./music/recording_contribution/performance_role(X,Z) :- /music/instrument/instrumentalists(X,Y), /music/performance_role/guest_performances./music/recording_contribution/performance_role(Z,Y).
+/music/performance_role/guest_performances./music/recording_contribution/performance_role(X,Z) :- /music/instrument/instrumentalists(X,Y), /music/instrument/instrumentalists(Y,Z).
+/music/performance_role/guest_performances./music/recording_contribution/performance_role(X,Y) :- /organization/organization_founder/organizations_founded(X,Y).
+/music/performance_role/regular_performances./music/group_membership/group(X,Y) :- /music/instrument/instrumentalists(X,Y).
+/music/performance_role/regular_performances./music/group_membership/group(X,Z) :- /music/performance_role/regular_performances./music/group_membership/group(X,Y), /music/performance_role/regular_performances./music/group_membership/group(Y,Z).
+/music/performance_role/regular_performances./music/group_membership/role(X,Z) :- /film/film/prequel(Y,X), /film/film/prequel(Z,Y).
+/music/performance_role/regular_performances./music/group_membership/role(X,Z) :- /music/performance_role/regular_performances./music/group_membership/role(X,Y), /base/localfood/seasonal_month/produce_available./base/localfood/produce_availability/seasonal_months(Y,Z).
+/music/performance_role/track_performances./music/track_contribution/role(X,Z) :- /tv/tv_program/program_creator(X,Y), /music/performance_role/track_performances./music/track_contribution/role(Z,Y).
+/music/performance_role/track_performances./music/track_contribution/role(X,Y) :- /music/performance_role/track_performances./music/track_contribution/role(Y,X).
+/music/record_label/artist(X,Z) :- /music/record_label/artist(X,Y), /organization/organization_founder/organizations_founded(Z,Y).
+/music/record_label/artist(X,Y) :- /music/group_member/membership./music/group_membership/group(X,Y).
+/olympics/olympic_games/medals_awarded./olympics/olympic_medal_honor/medal(X,Z) :- /olympics/olympic_participating_country/medals_won./olympics/olympic_medal_honor/olympics(Y,X), /olympics/olympic_participating_country/medals_won./olympics/olympic_medal_honor/olympics(Z,Y).
+/olympics/olympic_games/medals_awarded./olympics/olympic_medal_honor/medal(X,Z) :- /olympics/olympic_participating_country/medals_won./olympics/olympic_medal_honor/medal(X,Y), /olympics/olympic_participating_country/medals_won./olympics/olympic_medal_honor/medal(Y,Z).
+/olympics/olympic_games/participating_countries(X,Z) :- /olympics/olympic_games/participating_countries(X,Y), /olympics/olympic_games/medals_awarded./olympics/olympic_medal_honor/medal(Y,Z).
+/olympics/olympic_games/participating_countries(X,Z) :- /location/location/adjoin_s./location/adjoining_relationship/adjoins(X,Y), /sports/sports_team/roster./basketball/basketball_roster_position/position(Z,Y).
+/olympics/olympic_games/sports(X,Z) :- /olympics/olympic_participating_country/medals_won./olympics/olympic_medal_honor/olympics(Y,X), /olympics/olympic_participating_country/medals_won./olympics/olympic_medal_honor/olympics(Z,Y).
+/olympics/olympic_games/sports(X,Z) :- /olympics/olympic_sport/athletes./olympics/olympic_athlete_affiliation/country(Y,X), /olympics/olympic_sport/athletes./olympics/olympic_athlete_affiliation/country(Z,Y).
+/olympics/olympic_participating_country/athletes./olympics/olympic_athlete_affiliation/olympics(X,Z) :- /olympics/olympic_sport/athletes./olympics/olympic_athlete_affiliation/country(Y,X), /location/location/adjoin_s./location/adjoining_relationship/adjoins(Z,Y).
+/olympics/olympic_participating_country/athletes./olympics/olympic_athlete_affiliation/olympics(X,Z) :- /organization/organization/headquarters./location/mailing_address/country(Y,X), /location/location/adjoin_s./location/adjoining_relationship/adjoins(Z,Y).
+/olympics/olympic_participating_country/athletes./olympics/olympic_athlete_affiliation/olympics(X,Z) :- /olympics/olympic_sport/athletes./olympics/olympic_athlete_affiliation/olympics(X,Y), /olympics/olympic_sport/athletes./olympics/olympic_athlete_affiliation/olympics(Y,Z).
+/olympics/olympic_participating_country/medals_won./olympics/olympic_medal_honor/medal(X,Y) :- /location/location/adjoin_s./location/adjoining_relationship/adjoins(Y,X).
+/olympics/olympic_participating_country/medals_won./olympics/olympic_medal_honor/medal(X,Z) :- /olympics/olympic_games/medals_awarded./olympics/olympic_medal_honor/medal(X,Y), /olympics/olympic_games/medals_awarded./olympics/olympic_medal_honor/medal(Y,Z).
+/olympics/olympic_participating_country/medals_won./olympics/olympic_medal_honor/olympics(X,Y) :- /location/location/adjoin_s./location/adjoining_relationship/adjoins(Y,X).
+/olympics/olympic_participating_country/medals_won./olympics/olympic_medal_honor/olympics(X,Z) :- /olympics/olympic_games/sports(Y,X), /olympics/olympic_games/sports(Z,Y).
+/olympics/olympic_sport/athletes./olympics/olympic_athlete_affiliation/country(X,Z) :- /olympics/olympic_sport/athletes./olympics/olympic_athlete_affiliation/country(X,Y), /olympics/olympic_sport/athletes./olympics/olympic_athlete_affiliation/olympics(Y,Z).
+/olympics/olympic_sport/athletes./olympics/olympic_athlete_affiliation/country(X,Y) :- /location/location/adjoin_s./location/adjoining_relationship/adjoins(X,Y).
+/olympics/olympic_sport/athletes./olympics/olympic_athlete_affiliation/country(X,Z) :- /location/location/adjoin_s./location/adjoining_relationship/adjoins(X,Y), /location/location/adjoin_s./location/adjoining_relationship/adjoins(Y,Z).
+/olympics/olympic_sport/athletes./olympics/olympic_athlete_affiliation/olympics(X,Z) :- /olympics/olympic_sport/athletes./olympics/olympic_athlete_affiliation/country(X,Y), /olympics/olympic_sport/athletes./olympics/olympic_athlete_affiliation/country(Y,Z).
+/olympics/olympic_sport/athletes./olympics/olympic_athlete_affiliation/olympics(X,Z) :- /olympics/olympic_participating_country/medals_won./olympics/olympic_medal_honor/olympics(X,Y), /olympics/olympic_participating_country/medals_won./olympics/olympic_medal_honor/olympics(Y,Z).
+/organization/endowed_organization/endowment./measurement_unit/dated_money_value/currency(X,Z) :- /organization/organization/headquarters./location/mailing_address/citytown(X,Y), /organization/organization/headquarters./location/mailing_address/citytown(Y,Z).
+/organization/endowed_organization/endowment./measurement_unit/dated_money_value/currency(X,Z) :- /location/statistical_region/gdp_nominal./measurement_unit/dated_money_value/currency(X,Y), /location/statistical_region/gdp_nominal./measurement_unit/dated_money_value/currency(Y,Z).
+/organization/non_profit_organization/registered_with./organization/non_profit_registration/registering_agency(X,Y) :- /organization/organization/child./organization/organization_relationship/child(Y,X).
+/organization/non_profit_organization/registered_with./organization/non_profit_registration/registering_agency(X,Z) :- /organization/non_profit_organization/registered_with./organization/non_profit_registration/registering_agency(X,Y), /organization/non_profit_organization/registered_with./organization/non_profit_registration/registering_agency(Y,Z).
+/organization/organization/child./organization/organization_relationship/child(X,Z) :- /organization/organization/child./organization/organization_relationship/child(X,Y), /organization/organization/child./organization/organization_relationship/child(Y,Z).
+/organization/organization/child./organization/organization_relationship/child(X,Z) :- /people/person/employment_history./business/employment_tenure/company(Y,X), /organization/organization/child./organization/organization_relationship/child(Y,Z).
+/organization/organization/child./organization/organization_relationship/child(X,Y) :- /education/educational_institution/students_graduates./education/education/student(Y,X).
+/organization/organization/headquarters./location/mailing_address/citytown(X,Z) :- /education/educational_institution/students_graduates./education/education/student(X,Y), /education/educational_institution/students_graduates./education/education/student(Y,Z).
+/organization/organization/headquarters./location/mailing_address/citytown(X,Z) :- /film/film/featured_film_locations(X,Y), /organization/organization/headquarters./location/mailing_address/citytown(Y,Z).
+/organization/organization/headquarters./location/mailing_address/country(X,Z) :- /organization/organization_founder/organizations_founded(Y,X), /organization/organization_founder/organizations_founded(Z,Y).
+/organization/organization/headquarters./location/mailing_address/country(X,Z) :- /base/biblioness/bibs_location/country(X,Y), /base/biblioness/bibs_location/country(Y,Z).
+/organization/organization/headquarters./location/mailing_address/state_province_region(X,Z) :- /education/educational_institution/students_graduates./education/education/student(X,Y), /organization/organization/headquarters./location/mailing_address/citytown(Y,Z).
+/organization/organization/headquarters./location/mailing_address/state_province_region(X,Z) :- /organization/organization/headquarters./location/mailing_address/citytown(X,Y), /organization/organization/headquarters./location/mailing_address/citytown(Y,Z).
+/organization/organization/headquarters./location/mailing_address/state_province_region(X,Z) :- /base/biblioness/bibs_location/state(X,Y), /base/biblioness/bibs_location/state(Y,Z).
+/organization/organization/place_founded(X,Z) :- /organization/organization/place_founded(X,Y), /organization/organization/place_founded(Y,Z).
+/organization/organization/place_founded(X,Z) :- /people/deceased_person/place_of_death(X,Y), /people/deceased_person/place_of_death(Y,Z).
+/organization/organization_founder/organizations_founded(X,Z) :- /tv/tv_writer/tv_programs./tv/tv_program_writer_relationship/tv_program(X,Y), /tv/tv_writer/tv_programs./tv/tv_program_writer_relationship/tv_program(Y,Z).
+/organization/organization_founder/organizations_founded(X,Z) :- /film/film/produced_by(Y,X), /tv/tv_writer/tv_programs./tv/tv_program_writer_relationship/tv_program(Y,Z).
+/organization/organization_founder/organizations_founded(X,Z) :- /tv/tv_network/programs./tv/tv_network_duration/program(Y,X), /tv/tv_network/programs./tv/tv_network_duration/program(Z,Y).
+/organization/organization_member/member_of./organization/organization_membership/organization(X,Z) :- /people/person/sibling_s./people/sibling_relationship/sibling(Y,X), /people/person/sibling_s./people/sibling_relationship/sibling(Z,Y).
+/organization/organization_member/member_of./organization/organization_membership/organization(X,Z) :- /organization/organization_founder/organizations_founded(X,Y), /organization/organization_member/member_of./organization/organization_membership/organization(Y,Z).
+/organization/role/leaders./organization/leadership/organization(X,Z) :- /organization/role/leaders./organization/leadership/organization(X,Y), /organization/role/leaders./organization/leadership/organization(Y,Z).
+/organization/role/leaders./organization/leadership/organization(X,Z) :- /location/location/contains(X,Y), /organization/organization/headquarters./location/mailing_address/country(Z,Y).
+/people/cause_of_death/people(X,Z) :- /people/cause_of_death/people(X,Y), /people/cause_of_death/people(Y,Z).
+/people/cause_of_death/people(X,Y) :- /people/person/gender(Y,X).
+/people/deceased_person/place_of_burial(X,Z) :- /film/film/produced_by(Y,X), /film/film/produced_by(Z,Y).
+/people/deceased_person/place_of_burial(X,Z) :- /film/film/produced_by(Y,X), /people/deceased_person/place_of_burial(Y,Z).
+/people/deceased_person/place_of_burial(X,Z) :- /people/deceased_person/place_of_burial(X,Y), /people/deceased_person/place_of_burial(Y,Z).
+/people/deceased_person/place_of_death(X,Y) :- /influence/influence_node/peers./influence/peer_relationship/peers(X,Y).
+/people/deceased_person/place_of_death(X,Z) :- /organization/organization/headquarters./location/mailing_address/citytown(X,Y), /people/deceased_person/place_of_death(Y,Z).
+/people/ethnicity/geographic_distribution(X,Z) :- /people/ethnicity/people(X,Y), /people/ethnicity/geographic_distribution(Y,Z).
+/people/ethnicity/geographic_distribution(X,Z) :- /location/location/adjoin_s./location/adjoining_relationship/adjoins(X,Y), /base/popstra/location/vacationers./base/popstra/vacation_choice/vacationer(Z,Y).
+/people/ethnicity/languages_spoken(X,Z) :- /people/ethnicity/languages_spoken(X,Y), /people/ethnicity/geographic_distribution(Y,Z).
+/people/ethnicity/languages_spoken(X,Z) :- /location/country/official_language(X,Y), /base/schemastaging/organization_extra/phone_number./base/schemastaging/phone_sandbox/service_language(Y,Z).
+/people/ethnicity/people(X,Z) :- /people/ethnicity/people(X,Y), /people/person/religion(Z,Y).
+/people/ethnicity/people(X,Y) :- /film/film/written_by(X,Y).
+/people/marriage_union_type/unions_of_this_type./people/marriage/location_of_ceremony(X,Z) :- /people/marriage_union_type/unions_of_this_type./people/marriage/location_of_ceremony(X,Y), /people/marriage_union_type/unions_of_this_type./people/marriage/location_of_ceremony(Y,Z).
+/people/marriage_union_type/unions_of_this_type./people/marriage/location_of_ceremony(X,Y) :- /base/biblioness/bibs_location/country(Y,X).
+/people/person/employment_history./business/employment_tenure/company(X,Z) :- /user/alexander/philosophy/philosopher/interests(X,Y), /user/alexander/philosophy/philosopher/interests(Y,Z).
+/people/person/employment_history./business/employment_tenure/company(X,Z) :- /tv/tv_network/programs./tv/tv_network_duration/program(Y,X), /tv/tv_network/programs./tv/tv_network_duration/program(Z,Y).
+/people/person/gender(X,Y) :- /people/person/sibling_s./people/sibling_relationship/sibling(X,Y).
+/people/person/gender(X,Z) :- /people/person/gender(X,Y), /people/person/gender(Y,Z).
+/people/person/languages(X,Y) :- /film/film/prequel(Y,X).
+/people/person/languages(X,Z) :- /location/country/official_language(X,Y), /people/person/languages(Y,Z).
+/people/person/languages(X,Z) :- /location/country/official_language(X,Y), /location/country/official_language(Y,Z).
+/people/person/nationality(X,Z) :- /sports/pro_athlete/teams./sports/sports_team_roster/team(X,Y), /sports/pro_athlete/teams./sports/sports_team_roster/team(Y,Z).
+/people/person/nationality(X,Z) :- /people/ethnicity/geographic_distribution(X,Y), /location/country/second_level_divisions(Z,Y).
+/people/person/place_of_birth(X,Y) :- /people/person/sibling_s./people/sibling_relationship/sibling(X,Y).
+/people/person/place_of_birth(X,Z) :- /people/person/place_of_birth(X,Y), /location/country/capital(Y,Z).
+/people/person/places_lived./people/place_lived/location(X,Y) :- /people/person/sibling_s./people/sibling_relationship/sibling(X,Y).
+/people/person/places_lived./people/place_lived/location(X,Y) :- /base/biblioness/bibs_location/state(X,Y).
+/people/person/profession(X,Y) :- /people/profession/specialization_of(X,Y).
+/people/person/profession(X,Z) :- /people/profession/specialization_of(Y,X), /people/person/profession(Y,Z).
+/people/person/religion(X,Y) :- /people/person/spouse_s./people/marriage/spouse(X,Y).
+/people/person/religion(X,Z) :- /people/person/religion(X,Y), /people/person/religion(Y,Z).
+/people/person/sibling_s./people/sibling_relationship/sibling(X,Z) :- /film/director/film(X,Y), /film/director/film(Y,Z).
+/people/person/sibling_s./people/sibling_relationship/sibling(X,Y) :- /tv/tv_program/regular_cast./tv/regular_tv_appearance/actor(X,Y).
+/people/person/spouse_s./people/marriage/location_of_ceremony(X,Z) :- /people/person/spouse_s./people/marriage/spouse(Y,X), /people/person/spouse_s./people/marriage/spouse(Y,Z).
+/people/person/spouse_s./people/marriage/location_of_ceremony(X,Z) :- /people/person/spouse_s./people/marriage/spouse(X,Y), /people/person/spouse_s./people/marriage/spouse(Y,Z).
+/people/person/spouse_s./people/marriage/location_of_ceremony(X,Z) :- /people/person/spouse_s./people/marriage/location_of_ceremony(X,Y), /people/person/spouse_s./people/marriage/location_of_ceremony(Y,Z).
+/people/person/spouse_s./people/marriage/spouse(X,Z) :- /film/film/story_by(Y,X), /film/film/story_by(Z,Y).
+/people/person/spouse_s./people/marriage/spouse(X,Y) :- /influence/influence_node/peers./influence/peer_relationship/peers(Y,X).
+/people/person/spouse_s./people/marriage/type_of_union(X,Y) :- /people/person/nationality(X,Y).
+/people/person/spouse_s./people/marriage/type_of_union(X,Z) :- /people/marriage_union_type/unions_of_this_type./people/marriage/location_of_ceremony(Y,X), /people/marriage_union_type/unions_of_this_type./people/marriage/location_of_ceremony(Z,Y).
+/people/person/spouse_s./people/marriage/type_of_union(X,Z) :- /people/person/spouse_s./people/marriage/type_of_union(X,Y), /people/marriage_union_type/unions_of_this_type./people/marriage/location_of_ceremony(Z,Y).
+/people/profession/specialization_of(X,Z) :- /people/person/profession(Y,X), /people/person/profession(Z,Y).
+/people/profession/specialization_of(X,Z) :- /people/person/profession(X,Y), /people/person/profession(Y,Z).
+/soccer/football_player/current_team./sports/sports_team_roster/team(X,Z) :- /sports/sport/pro_athletes./sports/pro_sports_played/athlete(Y,X), /sports/sport/pro_athletes./sports/pro_sports_played/athlete(Z,Y).
+/soccer/football_player/current_team./sports/sports_team_roster/team(X,Z) :- /sports/sports_team/sport(Y,X), /sports/sports_team/sport(Z,Y).
+/soccer/football_team/current_roster./soccer/football_roster_position/position(X,Z) :- /film/film/written_by(X,Y), /sports/sports_position/players./sports/sports_team_roster/position(Y,Z).
+/soccer/football_team/current_roster./soccer/football_roster_position/position(X,Z) :- /sports/sports_position/players./sports/sports_team_roster/position(Y,X), /sports/sports_position/players./sports/sports_team_roster/position(Z,Y).
+/soccer/football_team/current_roster./sports/sports_team_roster/position(X,Y) :- /film/film/prequel(X,Y).
+/soccer/football_team/current_roster./sports/sports_team_roster/position(X,Z) :- /sports/sports_position/players./sports/sports_team_roster/position(Y,X), /sports/sports_position/players./sports/sports_team_roster/position(Z,Y).
+/sports/pro_athlete/teams./sports/sports_team_roster/team(X,Z) :- /people/person/sibling_s./people/sibling_relationship/sibling(Y,X), /sports/sport/pro_athletes./sports/pro_sports_played/athlete(Z,Y).
+/sports/pro_athlete/teams./sports/sports_team_roster/team(X,Z) :- /sports/sports_team_location/teams(X,Y), /sports/sports_team_location/teams(Y,Z).
+/sports/pro_athlete/teams./sports/sports_team_roster/team(X,Z) :- /base/biblioness/bibs_location/state(X,Y), /sports/sports_team_location/teams(Y,Z).
+/sports/professional_sports_team/draft_picks./sports/sports_league_draft_pick/draft(X,Z) :- /sports/professional_sports_team/draft_picks./sports/sports_league_draft_pick/school(X,Y), /sports/professional_sports_team/draft_picks./sports/sports_league_draft_pick/school(Y,Z).
+/sports/professional_sports_team/draft_picks./sports/sports_league_draft_pick/draft(X,Z) :- /sports/sports_league_draft/picks./sports/sports_league_draft_pick/school(Y,X), /sports/sports_league_draft/picks./sports/sports_league_draft_pick/school(Z,Y).
+/sports/professional_sports_team/draft_picks./sports/sports_league_draft_pick/school(X,Y) :- /sports/professional_sports_team/draft_picks./sports/sports_league_draft_pick/draft(X,Y).
+/sports/professional_sports_team/draft_picks./sports/sports_league_draft_pick/school(X,Y) :- /sports/sports_league_draft/picks./sports/sports_league_draft_pick/school(X,Y).
+/sports/sport/pro_athletes./sports/pro_sports_played/athlete(X,Z) :- /sports/sports_team/sport(Y,X), /sports/sports_team/sport(Z,Y).
+/sports/sport/pro_athletes./sports/pro_sports_played/athlete(X,Z) :- /sports/pro_athlete/teams./sports/sports_team_roster/team(Y,X), /sports/pro_athlete/teams./sports/sports_team_roster/team(Z,Y).
+/sports/sports_league/teams./sports/sports_league_participation/team(X,Z) :- /base/schemastaging/organization_extra/phone_number./base/schemastaging/phone_sandbox/service_language(X,Y), /base/schemastaging/organization_extra/phone_number./base/schemastaging/phone_sandbox/service_language(Y,Z).
+/sports/sports_league/teams./sports/sports_league_participation/team(X,Z) :- /base/schemastaging/organization_extra/phone_number./base/schemastaging/phone_sandbox/service_language(Y,X), /base/schemastaging/organization_extra/phone_number./base/schemastaging/phone_sandbox/service_language(Z,Y).
+/sports/sports_league_draft/picks./sports/sports_league_draft_pick/school(X,Z) :- /sports/professional_sports_team/draft_picks./sports/sports_league_draft_pick/draft(Y,X), /sports/professional_sports_team/draft_picks./sports/sports_league_draft_pick/draft(Z,Y).
+/sports/sports_league_draft/picks./sports/sports_league_draft_pick/school(X,Z) :- /sports/professional_sports_team/draft_picks./sports/sports_league_draft_pick/school(X,Y), /sports/professional_sports_team/draft_picks./sports/sports_league_draft_pick/school(Y,Z).
+/sports/sports_position/players./american_football/football_historical_roster_position/position_s(X,Z) :- /sports/sports_team/colors(X,Y), /sports/sports_position/players./sports/sports_team_roster/position(Y,Z).
+/sports/sports_position/players./american_football/football_historical_roster_position/position_s(X,Y) :- /people/person/sibling_s./people/sibling_relationship/sibling(X,Y).
+/sports/sports_position/players./sports/sports_team_roster/position(X,Y) :- /soccer/football_team/current_roster./soccer/football_roster_position/position(Y,X).
+/sports/sports_position/players./sports/sports_team_roster/position(X,Z) :- /sports/sports_position/players./sports/sports_team_roster/position(Y,X), /sports/sports_position/players./sports/sports_team_roster/position(Z,Y).
+/sports/sports_position/players./sports/sports_team_roster/team(X,Z) :- /sports/sports_position/players./sports/sports_team_roster/position(X,Y), /sports/sports_position/players./sports/sports_team_roster/position(Y,Z).
+/sports/sports_position/players./sports/sports_team_roster/team(X,Z) :- /ice_hockey/hockey_team/current_roster./sports/sports_team_roster/position(Y,X), /sports/sports_team/roster./basketball/basketball_roster_position/position(Z,Y).
+/sports/sports_team/colors(X,Y) :- /film/film/prequel(X,Y).
+/sports/sports_team/colors(X,Z) :- /education/educational_institution/colors(X,Y), /education/educational_institution/colors(Y,Z).
+/sports/sports_team/roster./american_football/football_historical_roster_position/position_s(X,Z) :- /sports/sports_position/players./sports/sports_team_roster/team(Y,X), /base/eating/practicer_of_diet/diet(Z,Y).
+/sports/sports_team/roster./american_football/football_historical_roster_position/position_s(X,Z) :- /sports/sports_position/players./sports/sports_team_roster/position(Y,X), /sports/sports_position/players./sports/sports_team_roster/position(Z,Y).
+/sports/sports_team/roster./american_football/football_roster_position/position(X,Z) :- /american_football/football_team/current_roster./sports/sports_team_roster/position(X,Y), /american_football/football_team/current_roster./sports/sports_team_roster/position(Y,Z).
+/sports/sports_team/roster./american_football/football_roster_position/position(X,Z) :- /sports/sports_position/players./sports/sports_team_roster/position(X,Y), /sports/sports_position/players./sports/sports_team_roster/position(Y,Z).
+/sports/sports_team/roster./baseball/baseball_roster_position/position(X,Y) :- /music/group_member/membership./music/group_membership/group(Y,X).
+/sports/sports_team/roster./baseball/baseball_roster_position/position(X,Z) :- /sports/sports_position/players./sports/sports_team_roster/position(X,Y), /sports/sports_position/players./sports/sports_team_roster/position(Y,Z).
+/sports/sports_team/roster./basketball/basketball_roster_position/position(X,Z) :- /sports/sports_position/players./sports/sports_team_roster/team(Y,X), /film/actor/film./film/performance/special_performance_type(Z,Y).
+/sports/sports_team/roster./basketball/basketball_roster_position/position(X,Z) :- /sports/sports_position/players./sports/sports_team_roster/position(Y,X), /sports/sports_position/players./sports/sports_team_roster/position(Z,Y).
+/sports/sports_team/sport(X,Z) :- /sports/sports_team_location/teams(Y,X), /base/x2010fifaworldcupsouthafrica/world_cup_squad/current_world_cup_squad./base/x2010fifaworldcupsouthafrica/current_world_cup_squad/current_club(Y,Z).
+/sports/sports_team/sport(X,Z) :- /sports/sports_team/sport(X,Y), /sports/sport/pro_athletes./sports/pro_sports_played/athlete(Z,Y).
+/sports/sports_team_location/teams(X,Y) :- /people/person/place_of_birth(Y,X).
+/sports/sports_team_location/teams(X,Z) :- /soccer/football_player/current_team./sports/sports_team_roster/team(X,Y), /soccer/football_player/current_team./sports/sports_team_roster/team(Y,Z).
+/time/event/instance_of_recurring_event(X,Z) :- /film/film/film_festivals(Y,X), /award/award_category/winners./award/award_honor/ceremony(Z,Y).
+/time/event/instance_of_recurring_event(X,Z) :- /award/award_category/category_of(X,Y), /award/award_category/category_of(Y,Z).
+/time/event/locations(X,Z) :- /base/marchmadness/ncaa_basketball_tournament/seeds./base/marchmadness/ncaa_tournament_seed/team(X,Y), /base/marchmadness/ncaa_basketball_tournament/seeds./base/marchmadness/ncaa_tournament_seed/team(Y,Z).
+/time/event/locations(X,Z) :- /sports/sports_team_location/teams(Y,X), /sports/sports_team_location/teams(Z,Y).
+/travel/travel_destination/climate./travel/travel_destination_monthly_climate/month(X,Z) :- /travel/travel_destination/climate./travel/travel_destination_monthly_climate/month(X,Y), /travel/travel_destination/climate./travel/travel_destination_monthly_climate/month(Y,Z).
+/travel/travel_destination/climate./travel/travel_destination_monthly_climate/month(X,Z) :- /base/localfood/seasonal_month/produce_available./base/localfood/produce_availability/seasonal_months(Y,X), /base/localfood/seasonal_month/produce_available./base/localfood/produce_availability/seasonal_months(Z,Y).
+/travel/travel_destination/how_to_get_here./travel/transportation/mode_of_transportation(X,Z) :- /location/location/adjoin_s./location/adjoining_relationship/adjoins(X,Y), /location/location/adjoin_s./location/adjoining_relationship/adjoins(Y,Z).
+/travel/travel_destination/how_to_get_here./travel/transportation/mode_of_transportation(X,Z) :- /travel/travel_destination/how_to_get_here./travel/transportation/mode_of_transportation(X,Y), /travel/travel_destination/how_to_get_here./travel/transportation/mode_of_transportation(Y,Z).
+/tv/non_character_role/tv_regular_personal_appearances./tv/tv_regular_personal_appearance/person(X,Z) :- /tv/non_character_role/tv_regular_personal_appearances./tv/tv_regular_personal_appearance/person(X,Y), /tv/non_character_role/tv_regular_personal_appearances./tv/tv_regular_personal_appearance/person(Y,Z).
+/tv/non_character_role/tv_regular_personal_appearances./tv/tv_regular_personal_appearance/person(X,Y) :- /influence/influence_node/peers./influence/peer_relationship/peers(Y,X).
+/tv/tv_network/programs./tv/tv_network_duration/program(X,Z) :- /organization/organization/headquarters./location/mailing_address/citytown(X,Y), /organization/organization/headquarters./location/mailing_address/citytown(Y,Z).
+/tv/tv_network/programs./tv/tv_network_duration/program(X,Z) :- /tv/tv_program/country_of_origin(Y,X), /tv/tv_program/country_of_origin(Z,Y).
+/tv/tv_personality/tv_regular_appearances./tv/tv_regular_personal_appearance/program(X,Y) :- /award/award_winner/awards_won./award/award_honor/award_winner(X,Y).
+/tv/tv_personality/tv_regular_appearances./tv/tv_regular_personal_appearance/program(X,Z) :- /tv/tv_program/country_of_origin(Y,X), /tv/tv_personality/tv_regular_appearances./tv/tv_regular_personal_appearance/program(Y,Z).
+/tv/tv_producer/programs_produced./tv/tv_producer_term/producer_type(X,Y) :- /tv/tv_producer/programs_produced./tv/tv_producer_term/program(X,Y).
+/tv/tv_producer/programs_produced./tv/tv_producer_term/producer_type(X,Z) :- /tv/tv_program/tv_producer./tv/tv_producer_term/producer_type(X,Y), /tv/tv_producer/programs_produced./tv/tv_producer_term/producer_type(Y,Z).
+/tv/tv_producer/programs_produced./tv/tv_producer_term/program(X,Z) :- /film/film/written_by(Y,X), /organization/organization_founder/organizations_founded(Z,Y).
+/tv/tv_producer/programs_produced./tv/tv_producer_term/program(X,Z) :- /tv/tv_producer/programs_produced./tv/tv_producer_term/program(X,Y), /tv/tv_producer/programs_produced./tv/tv_producer_term/program(Y,Z).
+/tv/tv_program/country_of_origin(X,Z) :- /tv/tv_network/programs./tv/tv_network_duration/program(Y,X), /location/country/official_language(Z,Y).
+/tv/tv_program/country_of_origin(X,Z) :- /base/biblioness/bibs_location/state(X,Y), /organization/organization/headquarters./location/mailing_address/country(Y,Z).
+/tv/tv_program/genre(X,Y) :- /award/award_winning_work/awards_won./award/award_honor/honored_for(Y,X).
+/tv/tv_program/genre(X,Z) :- /tv/tv_program/genre(X,Y), /tv/tv_program/genre(Y,Z).
+/tv/tv_program/languages(X,Z) :- /tv/tv_program/regular_cast./tv/regular_tv_appearance/actor(X,Y), /tv/tv_program/country_of_origin(Y,Z).
+/tv/tv_program/languages(X,Z) :- /location/country/official_language(X,Y), /location/country/official_language(Y,Z).
+/tv/tv_program/program_creator(X,Z) :- /tv/tv_producer/programs_produced./tv/tv_producer_term/program(Y,X), /tv/tv_producer/programs_produced./tv/tv_producer_term/program(Z,Y).
+/tv/tv_program/program_creator(X,Z) :- /tv/tv_producer/programs_produced./tv/tv_producer_term/program(Y,X), /tv/tv_producer/programs_produced./tv/tv_producer_term/program(Z,Y).
+/tv/tv_program/regular_cast./tv/regular_tv_appearance/actor(X,Z) :- /tv/tv_program/regular_cast./tv/regular_tv_appearance/actor(X,Y), /tv/tv_program/country_of_origin(Y,Z).
+/tv/tv_program/regular_cast./tv/regular_tv_appearance/actor(X,Y) :- /celebrities/celebrity/celebrity_friends./celebrities/friendship/friend(X,Y).
+/tv/tv_program/tv_producer./tv/tv_producer_term/producer_type(X,Z) :- /tv/tv_producer/programs_produced./tv/tv_producer_term/program(Y,X), /tv/tv_producer/programs_produced./tv/tv_producer_term/program(Z,Y).
+/tv/tv_program/tv_producer./tv/tv_producer_term/producer_type(X,Z) :- /tv/tv_producer/programs_produced./tv/tv_producer_term/producer_type(X,Y), /tv/tv_producer/programs_produced./tv/tv_producer_term/producer_type(Y,Z).
+/tv/tv_writer/tv_programs./tv/tv_program_writer_relationship/tv_program(X,Z) :- /influence/influence_node/peers./influence/peer_relationship/peers(X,Y), /influence/influence_node/peers./influence/peer_relationship/peers(Y,Z).
+/tv/tv_writer/tv_programs./tv/tv_program_writer_relationship/tv_program(X,Z) :- /tv/tv_writer/tv_programs./tv/tv_program_writer_relationship/tv_program(X,Y), /tv/tv_writer/tv_programs./tv/tv_program_writer_relationship/tv_program(Y,Z).
+/user/alexander/philosophy/philosopher/interests(X,Y) :- /people/person/employment_history./business/employment_tenure/company(X,Y).
+/user/alexander/philosophy/philosopher/interests(X,Z) :- /user/alexander/philosophy/philosopher/interests(X,Y), /user/alexander/philosophy/philosopher/interests(Y,Z).
+/user/jg/default_domain/olympic_games/sports(X,Z) :- /olympics/olympic_participating_country/medals_won./olympics/olympic_medal_honor/olympics(Y,X), /olympics/olympic_participating_country/medals_won./olympics/olympic_medal_honor/olympics(Z,Y).
+/user/jg/default_domain/olympic_games/sports(X,Z) :- /olympics/olympic_sport/athletes./olympics/olympic_athlete_affiliation/country(Y,X), /olympics/olympic_sport/athletes./olympics/olympic_athlete_affiliation/country(Z,Y).
+/user/ktrueman/default_domain/international_organization/member_states(X,Z) :- /user/ktrueman/default_domain/international_organization/member_states(X,Y), /user/ktrueman/default_domain/international_organization/member_states(Y,Z).
+/user/ktrueman/default_domain/international_organization/member_states(X,Y) :- /location/location/adjoin_s./location/adjoining_relationship/adjoins(X,Y).
+/user/tsegaran/random/taxonomy_subject/entry./user/tsegaran/random/taxonomy_entry/taxonomy(X,Y) :- /sports/sports_team_location/teams(X,Y).
+/user/tsegaran/random/taxonomy_subject/entry./user/tsegaran/random/taxonomy_entry/taxonomy(X,Z) :- /user/tsegaran/random/taxonomy_subject/entry./user/tsegaran/random/taxonomy_entry/taxonomy(X,Y), /user/tsegaran/random/taxonomy_subject/entry./user/tsegaran/random/taxonomy_entry/taxonomy(Y,Z).
